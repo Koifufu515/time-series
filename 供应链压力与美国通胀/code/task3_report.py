@@ -19,19 +19,25 @@ VAR_NAME = {"pce_goods_mom_pct": "商品 PCE 月环比", "pce_mom_pct": "整体 
             "unemployment_change_pp": "失业率月差", "gscpi_change_sd": "GSCPI 月差"}
 MATH = {
     "target": r'pi_t = 100 (frac(P_t, P_(t-1)) - 1)',
-    "ar": r'hat(pi)_(t+h)^(A R) = alpha_h + sum_(i=0)^(p_h-1) phi_(h,i) pi_(t-i)',
-    "arx_base": r'hat(pi)_(t+h)^B = hat(alpha)_h^B + sum_(i=0)^(p_h-1) hat(phi)_(h,i)^B pi_(t-i) + hat(beta)_(h,1)^B W_t + hat(beta)_(h,2)^B Delta U_t',
-    "arx_gscpi": r'hat(pi)_(t+h)^G = hat(alpha)_h^G + sum_(i=0)^(p_h-1) hat(phi)_(h,i)^G pi_(t-i) + hat(beta)_(h,1)^G W_t + hat(beta)_(h,2)^G Delta U_t + hat(beta)_(h,3)^G G_t',
-    "rf": r'hat(pi)_(t+h)^(R F) = frac(1,300) sum_(b=1)^300 T_(h,b)(X_t)',
+    "wti": r'W_t = 100 (ln("WTI"_t) - ln("WTI"_(t-1)))',
+    "unemployment": r'Delta U_t = U_t - U_(t-1)',
+    "ar": r'hat(pi)_(t+h)^("AR") = hat(alpha)_h + sum_(i=0)^(p_h-1) hat(phi)_(h,i) pi_(t-i)',
+    "arx_base": r'hat(pi)_(t+h)^("Base") = hat(alpha)_h^("Base") + sum_(i=0)^(p_h-1) hat(phi)_(h,i)^("Base") pi_(t-i) + hat(beta)_(h,1)^("Base") W_t + hat(beta)_(h,2)^("Base") Delta U_t',
+    "arx_gscpi": r'hat(pi)_(t+h)^("GSCPI") = hat(alpha)_h^("GSCPI") + sum_(i=0)^(p_h-1) hat(phi)_(h,i)^("GSCPI") pi_(t-i) + hat(beta)_(h,1)^("GSCPI") W_t + hat(beta)_(h,2)^("GSCPI") Delta U_t + hat(beta)_(h,3)^("GSCPI") G_t',
+    "rf": r'hat(pi)_(t+h)^(R F) = frac(1,B) sum_(b=1)^B T_(h,b)(X_t)',
+    "features": r'X_t = (pi_t, dots, pi_(t-p_h+1), W_t, Delta U_t, G_t)',
     "error": r'"RMSE" = sqrt(frac(sum_t e_t^2,N)), quad "MAE" = frac(sum_t abs(e_t),N), quad e_t = y_t-hat(y)_t',
     "cw": r'd_t = e_(R,t)^2 - e_(U,t)^2 + (hat(y)_(R,t)-hat(y)_(U,t))^2',
 }
 MD_MATH = {
     "target": r"\pi_t=100\left(\frac{P_t}{P_{t-1}}-1\right)",
-    "ar": r"\hat\pi_{t+h}^{AR}=\alpha_h+\sum_{i=0}^{p_h-1}\phi_{h,i}\pi_{t-i}",
-    "arx_base": r"\hat\pi_{t+h}^{B}=\hat\alpha_h^{B}+\sum_{i=0}^{p_h-1}\hat\phi_{h,i}^{B}\pi_{t-i}+\hat\beta_{h,1}^{B}W_t+\hat\beta_{h,2}^{B}\Delta U_t",
-    "arx_gscpi": r"\hat\pi_{t+h}^{G}=\hat\alpha_h^{G}+\sum_{i=0}^{p_h-1}\hat\phi_{h,i}^{G}\pi_{t-i}+\hat\beta_{h,1}^{G}W_t+\hat\beta_{h,2}^{G}\Delta U_t+\hat\beta_{h,3}^{G}G_t",
-    "rf": r"\hat\pi_{t+h}^{RF}=\frac{1}{300}\sum_{b=1}^{300}T_{h,b}(X_t)",
+    "wti": r"W_t=100[\ln(\mathrm{WTI}_t)-\ln(\mathrm{WTI}_{t-1})]",
+    "unemployment": r"\Delta U_t=U_t-U_{t-1}",
+    "ar": r"\hat\pi_{t+h}^{AR}=\hat\alpha_h+\sum_{i=0}^{p_h-1}\hat\phi_{h,i}\pi_{t-i}",
+    "arx_base": r"\hat\pi_{t+h}^{\mathrm{Base}}=\hat\alpha_h^{\mathrm{Base}}+\sum_{i=0}^{p_h-1}\hat\phi_{h,i}^{\mathrm{Base}}\pi_{t-i}+\hat\beta_{h,1}^{\mathrm{Base}}W_t+\hat\beta_{h,2}^{\mathrm{Base}}\Delta U_t",
+    "arx_gscpi": r"\hat\pi_{t+h}^{\mathrm{GSCPI}}=\hat\alpha_h^{\mathrm{GSCPI}}+\sum_{i=0}^{p_h-1}\hat\phi_{h,i}^{\mathrm{GSCPI}}\pi_{t-i}+\hat\beta_{h,1}^{\mathrm{GSCPI}}W_t+\hat\beta_{h,2}^{\mathrm{GSCPI}}\Delta U_t+\hat\beta_{h,3}^{\mathrm{GSCPI}}G_t",
+    "rf": r"\hat\pi_{t+h}^{RF}=\frac{1}{B}\sum_{b=1}^BT_{h,b}(X_t)",
+    "features": r"X_t=(\pi_t,\ldots,\pi_{t-p_h+1},W_t,\Delta U_t,G_t)",
     "error": r"\mathrm{RMSE}=\sqrt{\frac{\sum_t e_t^2}{N}},\quad \mathrm{MAE}=\frac{\sum_t|e_t|}{N},\quad e_t=y_t-\hat y_t",
     "cw": r"d_t=e_{R,t}^2-e_{U,t}^2+(\hat y_{R,t}-\hat y_{U,t})^2",
 }
@@ -154,19 +160,20 @@ def inline(text):
 PREAMBLE = r'''
 #set document(title: "全球供应链压力与美国商品通胀预测", date: none)
 // Based on the user's document-organization-and-formatting/assets/coursework.typ.
-#set page(paper: "a4", margin: 2.5cm, footer: context {
+#set page(paper: "a4", margin: (x: 3.05cm, y: 2.65cm), footer: context {
   let number = counter(page).get().first()
   if number > 1 { align(center, text(size: 9pt, str(number - 1))) }
 })
-#set text(font: ("STIX Two Text", "Songti SC"), lang: "zh", size: 11pt)
-#set par(justify: true, leading: 0.95em, spacing: 0.85em)
+#set text(font: ("STIX Two Text", "Songti SC"), lang: "zh", size: 13pt)
+#set par(justify: true, leading: 1.36em, spacing: 1.3em)
 #set table(stroke: none, inset: (x: 6pt, y: 4pt))
 #show heading.where(level: 1): set text(size: 19pt)
 #show heading.where(level: 2): set text(size: 15pt)
 #show heading.where(level: 3): set text(size: 12pt)
+#set math.equation(numbering: "(1)")
 #show math.equation: set text(font: "STIX Two Math")
 #let caption(t) = block(above: 5pt, below: 5pt, text(size: 9.5pt, t))
-#let gridtable(n, header, body) = block(above: 6pt, below: 10pt)[
+#let gridtable(n, header, body) = block(above: 6pt, below: 10pt, breakable: false)[
   #set text(size: 9pt)
   #table(columns: (1fr,) * n, align: (x,y) => if x == 0 {left} else {center},
     table.hline(stroke: 0.8pt),
@@ -208,15 +215,23 @@ def typst_body(markdown):
             path = ROOT / "reports" / src
             if not path.resolve().is_file():
                 raise ValueError(f"Missing figure {path}")
+            result.append("#block(breakable: false)[")
             result.append(f"#caption(strong({inline(alt)}))")
             if i < len(lines) and lines[i].startswith("> "):
                 result.append(f"#caption({inline(lines[i][2:])})")
                 i += 1
             src = str(path.resolve().relative_to(ROOT))
-            result.append(f"#align(center, image({quote('/' + src)}, width: 100%))")
+            width = "88%" if alt.startswith("图 A1") else "100%"
+            result.append(f"#align(center, image({quote('/' + src)}, width: {width}))")
+            result.append("]")
         elif text.startswith("#"):
             head, label = text.split(" ", 1)
+            if head == "##" and label.startswith("附录"):
+                result.append("#set text(size: 12pt)")
+                result.append("#set par(leading: 1.12em)")
             result.append(f"#heading(level: {len(head)}, {inline(label)})")
+        elif text.startswith("**表 ") and text.endswith("**"):
+            result.append(f"#block(sticky: true, {inline(text)})")
         else:
             result.append("#" + "(" + inline(text) + ")")
     return "\n\n".join(result) + "\n"
@@ -224,17 +239,17 @@ def typst_body(markdown):
 
 TABLE_TITLES = {
     "DESCRIPTIVE": "表 2　全期描述统计。失业率变化的峰度反映明显的尾部波动。",
-    "REGIMES": "表 3　分期描述统计。2020 年起商品通胀和供应链压力的均值更高。",
-    "LEADS": "表 4　领先相关系数。一个月领先相关在 2020 年起样本更高。",
-    "ADF": "表 5　平稳性检验。GSCPI 水平与一阶差分呈现不同诊断结果。",
-    "SAMPLE": "表 6　共同评价样本。长预测期限的有效配对月数较少。",
-    "MAIN": "表 7　全期预测误差（百分点）。线性模型在 1、6 个月领先，随机森林在 3 个月领先。",
-    "HOLM": "表 8　主规格 Clark–West 检验。GSCPI 的三个期限在 Holm 校正后仍达到 5%。",
-    "DM": "表 9　随机森林与线性预测的比较。双侧检验均未达到 5%。",
-    "SUBPERIOD": "表 10　分期 Clark–West 检验。逐项增量证据集中在 2020 年起。",
-    "HEADLINE": "表 11　替换整体 PCE 目标。商品的相对 RMSE 改善在 3 个月更大。",
-    "SPECS": "表 12　GSCPI 变换。当期水平在共同样本上获得最大的误差改善。",
-    "WINDOW": "表 13　训练窗口比较。加入 GSCPI 后，两种窗口的 RMSE 均下降。",
+    "REGIMES": "表 A2　分期描述统计。2020 年起商品通胀和供应链压力的均值更高。",
+    "LEADS": "表 A3　领先相关系数。一个月领先相关在 2020 年起样本更高。",
+    "ADF": "表 A4　平稳性检验。GSCPI 水平与一阶差分呈现不同诊断结果。",
+    "SAMPLE": "表 3　共同评价样本。长预测期限的有效配对月数较少。",
+    "MAIN": "表 4　全期预测误差（百分点）。线性模型在 1、6 个月领先，随机森林在 3 个月领先。",
+    "HOLM": "表 5　主规格 Clark–West 检验。GSCPI 的三个期限在 Holm 校正后仍达到 5%。",
+    "DM": "表 6　随机森林与线性预测的比较。双侧检验均未达到 5%。",
+    "SUBPERIOD": "表 7　分期 Clark–West 检验。逐项增量证据集中在 2020 年起。",
+    "HEADLINE": "表 8　替换整体 PCE 目标。商品的相对 RMSE 改善在 3 个月更大。",
+    "SPECS": "表 9　GSCPI 变换。当期水平在共同样本上获得最大的误差改善。",
+    "WINDOW": "表 10　训练窗口比较。加入 GSCPI 后，两种窗口的 RMSE 均下降。",
 }
 
 
@@ -273,8 +288,9 @@ def main():
         raise ValueError("Unresolved report table")
     target = ROOT / "reports"
     body = typst_body(markdown)
-    for key, value in MD_MATH.items():
-        markdown = markdown.replace(f"@@MATH:{key}@@", "$$\n" + value + "\n$$")
+    for number, key in enumerate(re.findall(r"@@MATH:([a-z_]+)@@", markdown), 1):
+        markdown = markdown.replace(f"@@MATH:{key}@@", "$$\n" + MD_MATH[key]
+                                    + f"\\tag{{{number}}}\n$$")
     # A project-root-relative path is retained for each embedded figure.
     subprocess.run(["typst", "compile", "--root", str(ROOT), "-", str(target / "final_report.pdf")],
                    input=(PREAMBLE + body).encode("utf-8"), check=True)

@@ -4,18 +4,18 @@
 
 | 页 | 需要回答的问题 | 一句话结论 | 真实材料与讲解逻辑 |
 | --- | --- | --- | --- |
-| 1 标题 | 研究什么？ | 检验全球供应链压力是否为美国商品通胀提供额外预测信息。 | [报告封面](final_report.pdf)。补组号、成员姓名和学号；定义目标为商品 PCE 非年化月环比。 |
+| 1 标题 | 研究什么？ | 检验全球供应链压力是否为美国商品通胀提供额外预测信息。 | [论文封面](final_report.pdf)。补组号、成员姓名和学号；定义目标为商品 PCE 非年化月环比。 |
 | 2 背景 | 供应链如何联系通胀？ | 运输、交付和投入成本可在消费价格调整前形成信号。 | [GSCPI 与商品环比](../figures/task3_gscpi_goods.png)。指向 2021 年末指数高点，从运输、到岸成本讲到商品定价。 |
-| 3 文献与问题 | 项目承接了什么？ | 在共同样本上比较 GSCPI 的增量、非线性优势与时期异质性。 | [报告第 2 节](final_report.md)。从 Benigno 的测量、Liu–Nguyen 的机制过渡到 Medeiros、Naghi 的随机森林证据。 |
+| 3 文献与问题 | 项目承接了什么？ | 在共同样本上比较 GSCPI 的增量、非线性优势与时期异质性。 | [第 1 章引言](final_report.md)。从 Benigno 的测量、Liu–Nguyen 的机制过渡到 Medeiros、Naghi 的随机森林证据。 |
 | 4 数据 | 样本和变量如何定义？ | 349 个月，使用商品 PCE 月环比、GSCPI 水平、WTI 对数变化和失业率百分点变化。 | [变量字典](data_dictionary.md)与[描述统计](../data/processed/task1_descriptive.csv)。说清单位、2025 年 10 月缺失及其差分影响。 |
 | 5 时序特征 | 压力是否领先商品通胀？ | GSCPI 与下月商品环比相关为 0.311，2020 年前后分别为 0.192、0.443。 | [领先相关图](../figures/task1_gscpi_leads.png)和[平稳性表](../data/processed/task1_stationarity.csv)。先讲领先相关，再说明需检验预测增量。 |
-| 6 四模型 | 如何分辨新增变量和函数形式？ | 两种 ARX 的比较检验 GSCPI 增量，随机森林与 ARX-GSCPI 的同特征比较检验非线性。 | [模型配置](task2_model_config.md)及[报告方程](final_report.md)。按 AR、控制集、GSCPI、树模型的顺序讲。 |
+| 6 四模型 | 如何分辨新增变量和函数形式？ | 两种 ARX 的比较检验 GSCPI 增量，随机森林与 ARX-GSCPI 的同特征比较检验非线性。 | [模型配置](task2_model_config.md)及[第 3 章方程](final_report.md)。按 AR、控制集、GSCPI、树模型的顺序讲。 |
 | 7 样本外 | 如何控制时间顺序？ | 从 180 条完整记录开始，每个起点只纳入目标月已到达的训练记录。 | [逐月预测与训练截止](../data/processed/task2_forecasts.csv)。画 t、s+h≤t 的时间轴；说明只用初始窗口调参。 |
 | 8 预测表现 | 各期限谁的误差最低？ | ARX-GSCPI 在 1、6 个月领先，随机森林在 3 个月领先。 | [模型表现图](../figures/task2_model_performance.png)和[误差表](../data/processed/task2_metrics.csv)。依期限报告最低 RMSE 0.3867、0.4456、0.4337。 |
 | 9 增量与检验 | 改善是否有统计证据？ | GSCPI 的三个 Holm 校正 p 值均低于 0.05，RF 的双侧 DM 均未达 5%。 | [Holm 表](../data/processed/task3_holm.csv)和[DM 表](../data/processed/task2_dm_tests.csv)。先交代 CW 的方向，再解释排名与配对检验各回答什么。 |
 | 10 疫情前后 | 2020 年起有什么变化？ | 后期绝对误差更高，GSCPI 的增量证据更集中。 | [分期误差图](../figures/task2_subperiod_comparison.png)和[分期 CW](../data/processed/task3_subperiod_cw.csv)。以目标月切分；后期每期限 79 月，p 值为逐项结果。 |
 | 11 稳健性 | 结论依赖什么设定？ | 滚动窗保留水平项增量，月差证据较弱，商品与整体 PCE 的相对表现视期限而定。 | [目标替换图](../figures/task3_headline_goods.png)、[形式比较图](../figures/task3_gscpi_specification.png)和[窗口表](../data/processed/task3_window_metrics.csv)。三组分别改变目标、信息形式和训练窗。 |
-| 12 结论 | 有何经济学启示？ | 供应压力水平是有用的候选输入，模型优势取决于期限和经济阶段。 | [报告第 7–9 节](final_report.md)。用三个发现收束，说明实际发布日期和首次发布版本仍需重建。 |
+| 12 结论 | 有何经济学启示？ | 供应压力水平是有用的候选输入，模型优势取决于期限和经济阶段。 | [第 6 章结论](final_report.md)。用三个发现收束，说明实际发布日期和首次发布版本仍需重建。 |
 
 ## 10 个可能的提问
 
