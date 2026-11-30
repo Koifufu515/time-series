@@ -205,8 +205,7 @@ def write_dictionary(path, provenance):
             label = "环比" if months == 1 else "同比"
             rows.append(f"| {prefix}_{suffix}_pct | {NAMES[name]} {label}候选值，%，非年化 | "
                         f"100 × ({name}[t] / {name}[t−{months}] − 1) |")
-    rows += ["", "商品 PCE 是拟研究的预测对象。环比、同比均供口径审核。"
-             "解释变量保留 GSCPI、WTI 和失业率水平口径。整体 PCE 一并交付供描述性比较。"]
+    rows += ["", '最终预测目标为商品 PCE 非年化月环比，ARX 增加 GSCPI 水平值。WTI、失业率、整体 PCE 和同比字段保留供历史实验与描述性分析复现。']
     path.write_text("\n".join(rows) + "\n", encoding="utf-8")
 
 

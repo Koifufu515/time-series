@@ -221,4 +221,4 @@ Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandi
 
 ### A.4 复现材料
 
-逐月预测、评价指标和检验结果分别保存在 ar_arx_forecasts.csv、ar_arx_metrics.csv 和 ar_arx_cw.csv。模型配置列出各期限的 AIC 候选得分、训练边界和实际预测日期。仓库 README 给出完整复现命令。
+逐月预测、评价指标和检验结果分别保存在 ar_arx_forecasts.csv、ar_arx_metrics.csv 和 ar_arx_cw.csv。模型配置列出各期限的 AIC 候选得分、训练边界和实际预测日期。仓库 README 给出完整复现命令，独立复算与评估核对见 [最终实证审计](final_audit.md)。

@@ -13,7 +13,7 @@
 ## 文件与版本
 
 - [最终 PDF](供应链压力与美国通胀/reports/final_report.pdf) · [Markdown](供应链压力与美国通胀/reports/final_report.md) · [模型配置](供应链压力与美国通胀/reports/ar_arx_model_config.md)
-- [课程检查表](供应链压力与美国通胀/reports/final_checklist.md) · [汇报交接](供应链压力与美国通胀/reports/presentation_brief.md) · [最新验收记录](供应链压力与美国通胀/reports/final_test_results.md)
+- [课程检查表](供应链压力与美国通胀/reports/final_checklist.md) · [汇报交接](供应链压力与美国通胀/reports/presentation_brief.md) · [独立实证审计](供应链压力与美国通胀/reports/final_audit.md) · [最新验收记录](供应链压力与美国通胀/reports/final_test_results.md)
 - [预测](供应链压力与美国通胀/data/processed/ar_arx_forecasts.csv) · [误差与改善率](供应链压力与美国通胀/data/processed/ar_arx_metrics.csv) · [Clark–West 与 Holm](供应链压力与美国通胀/data/processed/ar_arx_cw.csv)
 - 项目目录内，`code/` 存脚本、模板和测试，`data/raw/` 存原始快照，`data/processed/` 存结果表，`figures/` 存图，`参考文献/` 存参考资料。本版的预测产物带 `ar_arx_` 前缀。原四模型报告、配置和验收记录见 [历史提交](https://github.com/Koifufu515/time-series/commit/50466b7e5dac108217459f4d2e57151698ba21b5)。部分历史代码仍提供共用计算与排版逻辑，原预测和图表供历史复现与回归测试使用。
 
@@ -37,6 +37,7 @@ for name in monthly_task1 task1_descriptive task1_stationarity task1_gscpi_leads
 done
 python3 code/ar_arx_forecast.py
 python3 code/ar_arx_report.py
+python3 code/final_audit.py
 python3 -m unittest discover -s code -v
 ~~~
 

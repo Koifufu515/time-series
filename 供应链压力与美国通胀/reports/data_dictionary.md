@@ -13,4 +13,4 @@
 | pce_mom_pct | Headline PCE price index 环比候选值，%，非年化 | 100 × (pce_index[t] / pce_index[t−1] − 1) |
 | pce_yoy_pct | Headline PCE price index 同比候选值，%，非年化 | 100 × (pce_index[t] / pce_index[t−12] − 1) |
 
-商品 PCE 是拟研究的预测对象。环比、同比均供口径审核。解释变量保留 GSCPI、WTI 和失业率水平口径。整体 PCE 一并交付供描述性比较。
+最终预测目标为商品 PCE 非年化月环比，ARX 增加 GSCPI 水平值。WTI、失业率、整体 PCE 和同比字段保留供历史实验与描述性分析复现。

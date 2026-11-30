@@ -16,6 +16,7 @@ for name in monthly_task1 task1_descriptive task1_stationarity task1_gscpi_leads
 done
 python3 code/ar_arx_forecast.py
 python3 code/ar_arx_report.py
+python3 code/final_audit.py
 python3 -m unittest discover -s code -v
 ```
 
@@ -35,6 +36,8 @@ Rebuilt data and 5 EDA CSVs are byte-identical.
 - 三份新预测与统计 CSV、两张新图、配置文档、Markdown 和 PDF 重跑后逐字节一致。
 - PDF 15 页，全部逐页渲染检查。核对正文、公式编号、三线表、预测图和页码，确认宋体与 STIX 数学字体已嵌入。Markdown 与 PDF 的 8 张表的 150 个小数按顺序一致。
 - 单元测试 38 项通过、0 失败、0 错误、0 跳过。
+
+独立实证复算及逐行对账见 [最终审计](final_audit.md)。
 
 ## 单元测试实际输出
 
@@ -79,7 +82,7 @@ test_subperiod_pairs_use_target_month (test_task3_robustness.RobustnessTests) ..
 test_transformed_gscpi_drops_first_month_and_uses_only_past (test_task3_robustness.RobustnessTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 38 tests in 1.428s
+Ran 38 tests in 1.417s
 
 OK
 ```
