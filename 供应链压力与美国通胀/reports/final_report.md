@@ -20,6 +20,12 @@ Can Global Supply Chain Pressure Improve U.S. Goods Inflation Forecasts?
 
 **关键词**：商品通胀；供应链压力；直接多步预测；Clark–West 检验
 
+## Abstract
+
+This paper tests whether the Global Supply Chain Pressure Index (GSCPI) improves US personal consumption expenditures (PCE) goods inflation forecasts beyond inflation's own history. We use monthly observations from September 1997 to September 2026 and estimate direct AR and ARX forecasts at horizons of one, three and six months. ARX adds the contemporaneous GSCPI level to the same inflation regressors. Each horizon starts with 180 complete training records and expands the window monthly. Across the three horizons, RMSE falls by 5.70%, 7.87%, 5.70% and MAE falls by 7.69%, 5.78%, 1.18%. Holm-adjusted one-sided Clark–West p-values are 0.0050, 0.0281, 0.0337. The RMSE gains persist with a fixed rolling window but disappear when first differences replace the GSCPI level. The gains are larger from 2020 onward. The evaluation is pseudo-out-of-sample and indexed by observation month using a revised data snapshot.
+
+**Keywords:** goods inflation, supply chain pressure, direct multi-step forecasting, Clark–West test
+
 ## 1　引言
 
 ### 1.1 经济背景与研究问题
@@ -30,11 +36,11 @@ Can Global Supply Chain Pressure Improve U.S. Goods Inflation Forecasts?
 
 ### 1.2 指标与相关研究
 
-GSCPI（Global Supply Chain Pressure Index）由纽约联储构建。Benigno 等（2022）结合国际运输成本与制造业调查中交货时间、积压订单和购入库存等指标。研究者用可观测订单指标处理需求影响，再用主成分方法提取多条序列的共同变动。指数以历史均值为零标准化，单位为标准差。正值对应高于历史均值的供应链压力，负值对应较低压力。由于它汇总不同市场的共同信息，单一运输价格的个别波动对指数的解释有限，指标可为考察整体供应链状态提供统一刻度。
+GSCPI（Global Supply Chain Pressure Index）由纽约联储构建。Benigno 等[1]结合国际运输成本与制造业调查中交货时间、积压订单和购入库存等指标。研究者用可观测订单指标处理需求影响，再用主成分方法提取多条序列的共同变动。指数以历史均值为零标准化，单位为标准差。正值对应高于历史均值的供应链压力，负值对应较低压力。由于它汇总不同市场的共同信息，单一运输价格的个别波动对指数的解释有限，指标可为考察整体供应链状态提供统一刻度。
 
-Liu 与 Nguyen（2023）研究美国通胀对供应链压力冲击的动态响应，发现商品 PCE 通胀的响应比整体 PCE 更明显。这为本文将商品作为预测对象提供动机。本文的证据来自逐月模拟的两模型误差比较，所回答的问题是供应链指标能否改善预测。预测比较依赖模型、样本和指标版本，其估计对象与冲击响应不同。
+Liu 与 Nguyen[2]研究美国通胀对供应链压力冲击的动态响应，发现商品 PCE 通胀的响应比整体 PCE 更明显。这为本文将商品作为预测对象提供动机。本文的证据来自逐月模拟的两模型误差比较，所回答的问题是供应链指标能否改善预测。预测比较依赖模型、样本和指标版本，其估计对象与冲击响应不同。
 
-Clark 与 West（2007）指出，当扩展模型包含基准模型时，即使额外变量没有预测信号，估计额外参数也会使预测值产生波动，直接比较样本均方预测误差会受这部分估计噪声影响。本文同时呈现实测误差和嵌套模型的检验结果，用配对误差刻画实际表现，用调整损失差检验增量信息。三个预测期限各自估计，正式判读采用 Holm（1979）校正后的结果。
+Clark 与 West[3]指出，当扩展模型包含基准模型时，即使额外变量没有预测信号，估计额外参数也会使预测值产生波动，直接比较样本均方预测误差会受这部分估计噪声影响。本文同时呈现实测误差和嵌套模型的检验结果，用配对误差刻画实际表现，用调整损失差检验增量信息。三个预测期限各自估计，正式判读采用 Holm[4]校正后的结果。
 
 ### 1.3 比较设计与主要发现
 
@@ -46,10 +52,10 @@ Clark 与 West（2007）指出，当扩展模型包含基准模型时，即使�
 
 ### 2.1 来源、单位和覆盖
 
-商品价格取美国经济分析局发布、FRED 转载的 PCE 商品链式价格指数（DGDSRG3M086SBEA）。该数据为月频，已季节调整，指数基期为 2017 年。Pₜ 表示 t 月价格指数。使用原指数相邻月份之比构造环比百分比，定义见式（1）。例如，指数由 100 增至 100.5 时，该月目标为 0.5%。这里保留商品价格的下降观测。
+商品价格取美国经济分析局发布、FRED 转载的 PCE 商品链式价格指数（DGDSRG3M086SBEA）。该数据为月频，已季节调整，指数基期为 2017 年。Pₜ 表示 t 月价格指数。使用原指数相邻月份之比构造环比百分比，定义见式（2.1）。例如，指数由 100 增至 100.5 时，该月目标为 0.5%。这里保留商品价格的下降观测。
 
 $$
-\pi_t=100\left(\frac{P_t}{P_{t-1}}-1\right)\tag{1}
+\pi_t=100\left(\frac{P_t}{P_{t-1}}-1\right)\tag{2.1}
 $$
 
 GSCPI 取纽约联储公开历史矩阵中项目冻结的版本，列标签为 2026-11-01。该列标签是文件中的版本标识，不能用来反推每期的最初可用时点。预测起点和目标月份落在 1997-09 至 2026-09 的研究范围内，商品通胀和 GSCPI 水平均有 349 个连续月观测。只为构造早期通胀滞后和环比使用 1997-09 以前的已记录商品价格历史。GSCPI 从 1997-09 开始，首期一阶差分缺失，因此差分规格从下一月配对。所有实验保留原始极端波动。
@@ -58,7 +64,7 @@ GSCPI 取纽约联储公开历史矩阵中项目冻结的版本，列标签为 2
 
 ### 2.2 分布与时间动态
 
-**表 1　目标和解释变量的描述性统计**
+**表 2.1　目标和解释变量的描述性统计**
 
 | 时期 | 序列 | N | 均值 | 标准差 | 最小 | 最大 | 一阶相关 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -69,19 +75,19 @@ GSCPI 取纽约联储公开历史矩阵中项目冻结的版本，列标签为 2
 | 2020 年起 | 商品 PCE 月环比 | 81 | 0.227 | 0.497 | -0.924 | 1.625 | 0.462 |
 | 2020 年起 | GSCPI 水平 | 81 | 1.002 | 1.492 | -1.563 | 4.426 | 0.938 |
 
-表 1 的商品环比以百分比计，GSCPI 以标准差计。商品环比均值约为 0.076%，标准差约为 0.507 个百分点，一阶自相关约为 0.409。短期惯性使自身历史成为有经济意义的预测基准。GSCPI 的一阶自相关约为 0.929，压力水平常在相邻月份保持相近。2020 年起，两条序列的均值均高于前期。GSCPI 的标准差从约 0.485 升至 1.492，商品环比的标准差则在两个时期都接近 0.5 个百分点。全数据中的商品环比极端值出现在较早时期，后段的预测难度需用实测误差另外比较。
+表 2.1 的商品环比以百分比计，GSCPI 以标准差计。商品环比均值约为 0.076%，标准差约为 0.507 个百分点，一阶自相关约为 0.409。短期惯性使自身历史成为有经济意义的预测基准。GSCPI 的一阶自相关约为 0.929，压力水平常在相邻月份保持相近。2020 年起，两条序列的均值均高于前期。GSCPI 的标准差从约 0.485 升至 1.492，商品环比的标准差则在两个时期都接近 0.5 个百分点。全数据中的商品环比极端值出现在较早时期，后段的预测难度需用实测误差另外比较。
 
-**图 1　美国商品 PCE 月环比与 GSCPI 的时间序列**
+**图 2.1　美国商品 PCE 月环比与 GSCPI 的时间序列**
 
 > 2020 年起，两条序列均出现较大波动，商品通胀月度峰谷与压力峰值并不完全重合。
 
-![图 1　美国商品 PCE 月环比与 GSCPI 的时间序列](../figures/task3_gscpi_goods.png)
+![图 2.1　美国商品 PCE 月环比与 GSCPI 的时间序列](../figures/task3_gscpi_goods.png)
 
-持续性差异是使用直接多步预测的一个理由。通胀本身较短的惯性有利于短期 AR，而更持久的压力在较长预测期限也可能保留信息。与此同时，同期或领先相关也可能来自共同冲击。已有全期描述数据中，GSCPI 与下一月商品通胀的简单相关约为 0.311，与三个月后和六个月后的相关约为 0.247。相关系数未控制目标的自身历史，也使用了评价段中的信息。本文只据此刻画样本中的时序特征，增量问题由事先规定的样本外设计判断。附表 A1 列出同时要求起点月和目标月落在对应时期的相关系数。
+持续性差异是使用直接多步预测的一个理由。通胀本身较短的惯性有利于短期 AR，而更持久的压力在较长预测期限也可能保留信息。与此同时，同期或领先相关也可能来自共同冲击。已有全期描述数据中，GSCPI 与下一月商品通胀的简单相关约为 0.311，与三个月后和六个月后的相关约为 0.247。相关系数未控制目标的自身历史，也使用了评价段中的信息。本文只据此刻画样本中的时序特征，增量问题由事先规定的样本外设计判断。附表 A.1 列出同时要求起点月和目标月落在对应时期的相关系数。
 
 ### 2.3 平稳性诊断与变量口径
 
-**表 2　全样本平稳性诊断**
+**表 2.2　全样本平稳性诊断**
 
 | 序列 | N | ADF | ADF p | KPSS | KPSS p |
 | --- | --- | --- | --- | --- | --- |
@@ -100,26 +106,26 @@ ADF 检验的原假设为单位根，KPSS 检验的原假设为水平平稳。�
 设 t 为预测起点，h 为正整数月。模型对未来 t+h 月的商品环比 πₜ₊ₕ 建立直接回归。h=3 预测三个月后的单月通胀，其计算只使用 t+2 与 t+3 两个价格指数作为事后标签。h=1、3、6 分别估计模型，得到各自的截距和斜率。直接预测从 t 的特征一步映射到相应期限的目标，不将中间月份的预测值递归作为新输入。
 
 $$
-\pi_{t+h}=\alpha_h^{\mathrm{AR}}+\sum_{i=0}^{p_h-1}\phi_{h,i}^{\mathrm{AR}}\pi_{t-i}+\varepsilon_{h,t+h}^{\mathrm{AR}}\tag{2}
+\pi_{t+h}=\alpha_h^{\mathrm{AR}}+\sum_{i=0}^{p_h-1}\phi_{h,i}^{\mathrm{AR}}\pi_{t-i}+\varepsilon_{h,t+h}^{\mathrm{AR}}\tag{3.1}
 $$
 
 $$
-\pi_{t+h}=\alpha_h^{\mathrm{ARX}}+\sum_{i=0}^{p_h-1}\phi_{h,i}^{\mathrm{ARX}}\pi_{t-i}+\beta_hG_t+\varepsilon_{h,t+h}^{\mathrm{ARX}}\tag{3}
+\pi_{t+h}=\alpha_h^{\mathrm{ARX}}+\sum_{i=0}^{p_h-1}\phi_{h,i}^{\mathrm{ARX}}\pi_{t-i}+\beta_hG_t+\varepsilon_{h,t+h}^{\mathrm{ARX}}\tag{3.2}
 $$
 
-两条模型式中的 πₜ₋ᵢ 是同一套通胀历史，Gₜ 是起点 t 的 GSCPI 水平。pₕ 表示期限 h 的通胀项数，i=0 代表起点当月。每个起点分别用普通最小二乘法估计两模型的全部系数，并将残差项的条件预测置为零。将式（3）的 βₕ 限制为零便得到式（2）的回归结构，因而基准模型嵌套于扩展模型。
+两条模型式中的 πₜ₋ᵢ 是同一套通胀历史，Gₜ 是起点 t 的 GSCPI 水平。pₕ 表示期限 h 的通胀项数，i=0 代表起点当月。每个起点分别用普通最小二乘法估计两模型的全部系数，并将残差项的条件预测置为零。将式（3.2）的 βₕ 限制为零便得到式（3.1）的回归结构，因而基准模型嵌套于扩展模型。
 
 ### 3.2 共同样本和初始选阶
 
 对每个期限，先构造以特征月 s 为索引的记录。六阶候选通胀特征、GSCPI 和标签 πₛ₊ₕ 同时齐全时，记录才进入比较。两个模型在 AIC 和正式回测中使用同一完整行集合。在最初 180 条记录上分别估计 p=1 至 6 的 AR。以达到最小 AIC 的 pₕ 作为该期限固定阶数，并将其沿用至 ARX。RSS 为 AR 的残差平方和，n 为初始训练行数，参数数目包括截距、p 个滞后系数和残差方差。
 
 $$
-\mathrm{AIC}_h(p)=n\left[\ln(2\pi)+1+\ln\left(\mathrm{RSS}_h(p)/n\right)\right]+2(p+2)\tag{4}
+\mathrm{AIC}_h(p)=n\left[\ln(2\pi)+1+\ln\left(\mathrm{RSS}_h(p)/n\right)\right]+2(p+2)\tag{3.3}
 $$
 
-在主规格中，初始特征月均为 1997-09 至 2012-08。相应的标签最后一个月随期限后移。首个预测起点等于初始窗口最后一个标签月，确保 180 条已知标签可以用于拟合。样本终点限制目标月为 2026-09，因而较长的预测距离同时缩短可观测目标的近端和远端边界。表 3 按期限给出样本实际落点。
+在主规格中，初始特征月均为 1997-09 至 2012-08。相应的标签最后一个月随期限后移。首个预测起点等于初始窗口最后一个标签月，确保 180 条已知标签可以用于拟合。样本终点限制目标月为 2026-09，因而较长的预测距离同时缩短可观测目标的近端和远端边界。表 3.1 按期限给出样本实际落点。
 
-**表 3　主规格阶数与评价样本**
+**表 3.1　主规格阶数与评价样本**
 
 | h | 阶数 | 首个起点 | 首个目标 | 末个目标 | 预测数 | 末次训练 N |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -138,17 +144,17 @@ $$
 设 eₜ 为目标月份对应的实际环比值减去预测值。RMSE 对大幅偏差权重更大，MAE 按绝对误差等比例计入，ME 则保留误差方向。正的 ME 表示平均低估。各误差单位为百分点。相对改善率计算为 100×（1−ARX 指标÷AR 指标）。改善率在相同期限、相同批次内计算，正号表示 ARX 的误差指标较低。
 
 $$
-\mathrm{RMSE}=\sqrt{\frac{\sum_t e_t^2}{N}},\quad \mathrm{MAE}=\frac{\sum_t |e_t|}{N},\quad \mathrm{ME}=\frac{\sum_t e_t}{N}\tag{5}
+\mathrm{RMSE}=\sqrt{\frac{\sum_t e_t^2}{N}},\quad \mathrm{MAE}=\frac{\sum_t |e_t|}{N},\quad \mathrm{ME}=\frac{\sum_t e_t}{N}\tag{3.4}
 $$
 
-Clark–West 的调整损失差定义为式（6）。前两项是基准模型与扩展模型的平方预测误差差，第三项调整估计额外参数导致的预测方差。原假设为 E(dₜ)≤0，备择为 E(dₜ)>0。正的检验统计量支持 ARX 的增量预测方向，以标准正态分布右尾求单侧 p 值。
+Clark–West 的调整损失差定义为式（3.5）。前两项是基准模型与扩展模型的平方预测误差差，第三项调整估计额外参数导致的预测方差。原假设为 E(dₜ)≤0，备择为 E(dₜ)>0。正的检验统计量支持 ARX 的增量预测方向，以标准正态分布右尾求单侧 p 值。
 
 $$
-d_t=e_{\mathrm{AR},t}^2-e_{\mathrm{ARX},t}^2+(\hat y_{\mathrm{AR},t}-\hat y_{\mathrm{ARX},t})^2\tag{6}
+d_t=e_{\mathrm{AR},t}^2-e_{\mathrm{ARX},t}^2+(\hat y_{\mathrm{AR},t}-\hat y_{\mathrm{ARX},t})^2\tag{3.5}
 $$
 
 $$
-Z_{\mathrm{CW}}=\frac{\bar d}{\sqrt{\hat\Omega/N}},\quad \hat\Omega=\hat\gamma_0+2\sum_{k=1}^{h-1}(1-k/h)\hat\gamma_k\tag{7}
+Z_{\mathrm{CW}}=\frac{\bar d}{\sqrt{\hat\Omega/N}},\quad \hat\Omega=\hat\gamma_0+2\sum_{k=1}^{h-1}(1-k/h)\hat\gamma_k\tag{3.6}
 $$
 
 按目标日历月计算 Bartlett 长期方差。滞后 k 只配对恰好相隔 k 个日历月的有效观测，自协方差分母为共同有效评价样本数 N，带宽为 h−1。h=1 时只使用零阶方差。随预测距离增加，相邻回归的预测误差可能重叠。带宽随期限变化是本文预先固定的处理规则。对主规格三个期限的 p 值做 Holm 校正，控制整个预测期限组的检验错误率。稳健性规格各自另做三个期限的校正，分期表只报告误差。
@@ -157,7 +163,7 @@ $$
 
 ### 4.1 主规格的样本外误差
 
-**表 4　共同评价样本上的预测误差**
+**表 4.1　共同评价样本上的预测误差**
 
 | h | 模型 | RMSE | MAE | ME | RMSE 改善 | MAE 改善 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -170,19 +176,19 @@ $$
 
 在扩展窗口主规格中，1、3、6 个月的 RMSE 分别改善 5.70%、7.87%、5.70%，MAE 分别改善 7.69%、5.78%、1.18%。按 RMSE 降幅比较，三个月的变化最大。按 MAE 降幅比较，一个月的变化最大，六个月的降幅较小。两个指标的排序差别与损失函数的权重有关，较大的 RMSE 降幅可以由相对少数较大的误差改善贡献。不同期限的评价起始月份不完全相同，因此改善率同时反映期限和对应样本。
 
-三个期限的 AR 平均误差为正，ARX 则转为负。加入 GSCPI 改善了总体误差，但估计结果仍存在方向性的平均偏差。对需要控制平均偏差的预测用途，应将 ME 与 RMSE 和 MAE 一起阅读。表 4 对不同损失的呈现避免将综合排名理解成所有误差属性同步改善。
+三个期限的 AR 平均误差为正，ARX 则转为负。加入 GSCPI 改善了总体误差，但估计结果仍存在方向性的平均偏差。对需要控制平均偏差的预测用途，应将 ME 与 RMSE 和 MAE 一起阅读。表 4.1 对不同损失的呈现避免将综合排名理解成所有误差属性同步改善。
 
-**图 2　商品通胀实际值与配对样本外预测**
+**图 4.1　商品通胀实际值与配对样本外预测**
 
 > 2020 年前后出现的大幅通胀波动难以由两种模型完全跟踪，ARX 在部分时期更接近实际值。
 
-![图 2　商品通胀实际值与配对样本外预测](../figures/ar_arx_forecasts.png)
+![图 4.1　商品通胀实际值与配对样本外预测](../figures/ar_arx_forecasts.png)
 
-图 2 按目标月对齐实际值和预测。2020 年的急跌与随后反弹在部分月份将两模型同时推离实际值。较长预测期限随着起点离目标月加远，面对在起点以后才发生的冲击，模型可以利用的先行信号更少。曲线反映预测轨迹而非置信区间，图中可见的贴合程度需结合表 4 的逐月配对统计解释。
+图 4.1 按目标月对齐实际值和预测。2020 年的急跌与随后反弹在部分月份将两模型同时推离实际值。较长预测期限随着起点离目标月加远，面对在起点以后才发生的冲击，模型可以利用的先行信号更少。曲线反映预测轨迹而非置信区间，图中可见的贴合程度需结合表 4.1 的逐月配对统计解释。
 
 ### 4.2 嵌套检验
 
-**表 5　主规格 Clark–West 单侧检验与 Holm 校正**
+**表 4.2　主规格 Clark–West 单侧检验与 Holm 校正**
 
 | h | N | HAC 阶数 | 平均调整差 | CW | 单侧 p | Holm p |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -190,19 +196,19 @@ $$
 | 3 | 164 | 2 | 0.05054 | 2.196 | 0.0140 | 0.0281 |
 | 6 | 158 | 5 | 0.06292 | 1.828 | 0.0337 | 0.0337 |
 
-三个期限的调整损失差均为正，Holm 校正 p 值依次为 0.0050、0.0281、0.0337。在 5% 水平下，三项比较均支持 GSCPI 在通胀自身历史之外具有增量预测价值。这个判断与三个期限的 RMSE 和 MAE 均下降相符。平均调整损失差的尺度与 RMSE 改善率不同，表 5 的检验统计量还受调整损失方差与自相关影响。因此较大的平均损失差未必对应较小的 p 值。
+三个期限的调整损失差均为正，Holm 校正 p 值依次为 0.0050、0.0281、0.0337。在 5% 水平下，三项比较均支持 GSCPI 在通胀自身历史之外具有增量预测价值。这个判断与三个期限的 RMSE 和 MAE 均下降相符。平均调整损失差的尺度与 RMSE 改善率不同，表 4.2 的检验统计量还受调整损失方差与自相关影响。因此较大的平均损失差未必对应较小的 p 值。
 
-**图 3　两模型原始平方误差差的累计值**
+**图 4.2　两模型原始平方误差差的累计值**
 
 > 三条累计误差差曲线在样本结束时均为正，较明显的持续改善出现在 2020 年之后。
 
-![图 3　两模型原始平方误差差的累计值](../figures/ar_arx_cumulative_loss.png)
+![图 4.2　两模型原始平方误差差的累计值](../figures/ar_arx_cumulative_loss.png)
 
-图 3 逐月累加 AR 平方误差减去 ARX 平方误差。上升表示该段内 ARX 累计节省了平方误差，局部下降表示优势可以暂时反转。曲线累计的是原始差值，正式显著性仍以表 5 的调整损失差为依据。由于三条曲线起点不完全一致，末值也受累计长度影响，适合观察各自优势何时形成。
+图 4.2 逐月累加 AR 平方误差减去 ARX 平方误差。上升表示该段内 ARX 累计节省了平方误差，局部下降表示优势可以暂时反转。曲线累计的是原始差值，正式显著性仍以表 4.2 的调整损失差为依据。由于三条曲线起点不完全一致，末值也受累计长度影响，适合观察各自优势何时形成。
 
 ### 4.3 疫情前后误差的描述性比较
 
-**表 6　按预测目标月份分期的共同误差**
+**表 4.3　按预测目标月份分期的共同误差**
 
 | h | 目标时期 | N | AR RMSE | ARX RMSE | RMSE 改善 | MAE 改善 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -221,13 +227,13 @@ $$
 
 ### 5.1 将供应链压力水平换为一阶差分
 
-一阶差分用相邻观测月的指数相减，反映供应链压力的新变化，单位仍是指数的标准差刻度。模型与共用样本规则沿用主设计，仅把式（3）的 Gₜ 换成 ΔGₜ。预测样本少一个月，原因是首期 GSCPI 无法构造月差，重新建立 180 条共同初始记录后，首个预测起点随之推迟一个月。这个变换规格仍得到 2、1、1 阶。
+一阶差分用相邻观测月的指数相减，反映供应链压力的新变化，单位仍是指数的标准差刻度。模型与共用样本规则沿用主设计，仅把式（3.2）的 Gₜ 换成 ΔGₜ。预测样本少一个月，原因是首期 GSCPI 无法构造月差，重新建立 180 条共同初始记录后，首个预测起点随之推迟一个月。这个变换规格仍得到 2、1、1 阶。
 
 $$
-\Delta G_t=G_t-G_{t-1}\tag{8}
+\Delta G_t=G_t-G_{t-1}\tag{5.1}
 $$
 
-**表 7　GSCPI 形式与训练窗的敏感性**
+**表 5.1　GSCPI 形式与训练窗的敏感性**
 
 | h | 规格 | N | AR RMSE | ARX RMSE | RMSE 改善 | MAE 改善 | Holm p |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -244,7 +250,7 @@ $$
 
 滚动窗每个起点保留最近 180 条带有可用标签的共同完整记录。主规格的样本连续，这相当于让估计窗逐月向前移动。初始样本、选阶和评价月份与扩展窗水平规格相同。两种窗口的差别体现在较早训练记录是否继续进入估计。滚动窗口允许较大权重落在近期关系，代价是丢弃更早观测。在训练月数不增加的情况下，参数估计也可能更受局部波动影响。
 
-固定长度滚动窗下，三个期限的 RMSE 相对各自 AR 分别改善约 4.52%、7.49%、4.95%，对应 Holm 校正结果仍均低于 5%。六个月 MAE 略微恶化，显示该期限的结论对评价损失较敏感。水平规格的增量证据因此在更换窗口后保留。表 7 每个窗口或变量形式的 Holm p 值均只在本规格的 1、3、6 个月三项检验内校正。稳健性结果用于描述主结论在另一设定下的表现。
+固定长度滚动窗下，三个期限的 RMSE 相对各自 AR 分别改善约 4.52%、7.49%、4.95%，对应 Holm 校正结果仍均低于 5%。六个月 MAE 略微恶化，显示该期限的结论对评价损失较敏感。水平规格的增量证据因此在更换窗口后保留。表 5.1 每个窗口或变量形式的 Holm p 值均只在本规格的 1、3、6 个月三项检验内校正。稳健性结果用于描述主结论在另一设定下的表现。
 
 ## 6　结论
 
@@ -256,13 +262,13 @@ $$
 
 ## 参考文献
 
-Benigno, G., di Giovanni, J., Groen, J. J. J., & Noble, A. I. (2022). The GSCPI: A New Barometer of Global Supply Chain Pressures. Federal Reserve Bank of New York Staff Reports, No. 1017. [出版记录](https://www.newyorkfed.org/research/staff_reports/sr1017)
+[1] BENIGNO G, DI GIOVANNI J, GROEN J J J, et al. The GSCPI: A New Barometer of Global Supply Chain Pressures[R]. New York: Federal Reserve Bank of New York, 2022. Staff Reports No. 1017. [出版记录](https://www.newyorkfed.org/research/staff_reports/sr1017)
 
-Liu, Z., & Nguyen, T. L. (2023). Global Supply Chain Pressures and U.S. Inflation. FRBSF Economic Letter, 2023-14, 1–6. [出版记录](https://www.frbsf.org/research-and-insights/publications/economic-letter/2023/06/global-supply-chain-pressures-and-us-inflation/)
+[2] LIU Z, NGUYEN T L. Global Supply Chain Pressures and U.S. Inflation[R]. San Francisco: Federal Reserve Bank of San Francisco, 2023. Economic Letter 2023-14. [出版记录](https://www.frbsf.org/research-and-insights/publications/economic-letter/2023/06/global-supply-chain-pressures-and-us-inflation/)
 
-Clark, T. E., & West, K. D. (2007). Approximately normal tests for equal predictive accuracy in nested models. Journal of Econometrics, 138(1), 291–311. [DOI](https://doi.org/10.1016/j.jeconom.2006.05.023)
+[3] CLARK T E, WEST K D. Approximately normal tests for equal predictive accuracy in nested models[J]. Journal of Econometrics, 2007, 138(1): 291–311. [DOI](https://doi.org/10.1016/j.jeconom.2006.05.023)
 
-Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, 6(2), 65–70. [JSTOR](https://www.jstor.org/stable/4615733)
+[4] HOLM S. A simple sequentially rejective multiple test procedure[J]. Scandinavian Journal of Statistics, 1979, 6(2): 65–70. [JSTOR](https://www.jstor.org/stable/4615733)
 
 数据入口。 [纽约联储 GSCPI](https://www.newyorkfed.org/research/policy/gscpi) 与 [FRED 商品 PCE](https://fred.stlouisfed.org/series/DGDSRG3M086SBEA)。
 
@@ -278,7 +284,7 @@ Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandi
 
 ### A.3 领先相关诊断
 
-**表 A1　GSCPI 水平与商品通胀的同期及领先相关**
+**表 A.1　GSCPI 水平与商品通胀的同期及领先相关**
 
 | 领先月数 | 观测时期 | 配对数 | Pearson r |
 | --- | --- | --- | --- |
@@ -295,7 +301,7 @@ Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandi
 | 3 | 2020 年起 | 78 | 0.457 |
 | 6 | 2020 年起 | 75 | 0.345 |
 
-在 2020 年起的描述区间内，三个月领先相关较 2020 年前明显升高。描述样本允许配对从 1997-09 起计算，覆盖模型估计期与评价期。对照表 6 的分期误差只使用已经生成的共同预测，且根据目标月单独划分时期。因此两个表分别刻画整体时间序列关系和实际预测损失。
+在 2020 年起的描述区间内，三个月领先相关较 2020 年前明显升高。描述样本允许配对从 1997-09 起计算，覆盖模型估计期与评价期。对照表 4.3 的分期误差只使用已经生成的共同预测，且根据目标月单独划分时期。因此两个表分别刻画整体时间序列关系和实际预测损失。
 
 ### A.4 复现材料
 

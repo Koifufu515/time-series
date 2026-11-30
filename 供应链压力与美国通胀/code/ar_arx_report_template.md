@@ -30,11 +30,11 @@ Can Global Supply Chain Pressure Improve U.S. Goods Inflation Forecasts?
 
 ### 1.2 指标与相关研究
 
-GSCPI（Global Supply Chain Pressure Index）由纽约联储构建。Benigno 等（2022）结合国际运输成本与制造业调查中交货时间、积压订单和购入库存等指标。研究者用可观测订单指标处理需求影响，再用主成分方法提取多条序列的共同变动。指数以历史均值为零标准化，单位为标准差。正值对应高于历史均值的供应链压力，负值对应较低压力。由于它汇总不同市场的共同信息，单一运输价格的个别波动对指数的解释有限，指标可为考察整体供应链状态提供统一刻度。
+GSCPI（Global Supply Chain Pressure Index）由纽约联储构建。Benigno 等[1]结合国际运输成本与制造业调查中交货时间、积压订单和购入库存等指标。研究者用可观测订单指标处理需求影响，再用主成分方法提取多条序列的共同变动。指数以历史均值为零标准化，单位为标准差。正值对应高于历史均值的供应链压力，负值对应较低压力。由于它汇总不同市场的共同信息，单一运输价格的个别波动对指数的解释有限，指标可为考察整体供应链状态提供统一刻度。
 
-Liu 与 Nguyen（2023）研究美国通胀对供应链压力冲击的动态响应，发现商品 PCE 通胀的响应比整体 PCE 更明显。这为本文将商品作为预测对象提供动机。本文的证据来自逐月模拟的两模型误差比较，所回答的问题是供应链指标能否改善预测。预测比较依赖模型、样本和指标版本，其估计对象与冲击响应不同。
+Liu 与 Nguyen[2]研究美国通胀对供应链压力冲击的动态响应，发现商品 PCE 通胀的响应比整体 PCE 更明显。这为本文将商品作为预测对象提供动机。本文的证据来自逐月模拟的两模型误差比较，所回答的问题是供应链指标能否改善预测。预测比较依赖模型、样本和指标版本，其估计对象与冲击响应不同。
 
-Clark 与 West（2007）指出，当扩展模型包含基准模型时，即使额外变量没有预测信号，估计额外参数也会使预测值产生波动，直接比较样本均方预测误差会受这部分估计噪声影响。本文同时呈现实测误差和嵌套模型的检验结果，用配对误差刻画实际表现，用调整损失差检验增量信息。三个预测期限各自估计，正式判读采用 Holm（1979）校正后的结果。
+Clark 与 West[3]指出，当扩展模型包含基准模型时，即使额外变量没有预测信号，估计额外参数也会使预测值产生波动，直接比较样本均方预测误差会受这部分估计噪声影响。本文同时呈现实测误差和嵌套模型的检验结果，用配对误差刻画实际表现，用调整损失差检验增量信息。三个预测期限各自估计，正式判读采用 Holm[4]校正后的结果。
 
 ### 1.3 比较设计与主要发现
 
@@ -191,13 +191,13 @@ Clark–West 的调整损失差定义为式（6）。前两项是基准模型与
 
 ## 参考文献
 
-Benigno, G., di Giovanni, J., Groen, J. J. J., & Noble, A. I. (2022). The GSCPI: A New Barometer of Global Supply Chain Pressures. Federal Reserve Bank of New York Staff Reports, No. 1017. [出版记录](https://www.newyorkfed.org/research/staff_reports/sr1017)
+[1] BENIGNO G, DI GIOVANNI J, GROEN J J J, et al. The GSCPI: A New Barometer of Global Supply Chain Pressures[R]. New York: Federal Reserve Bank of New York, 2022. Staff Reports No. 1017. [出版记录](https://www.newyorkfed.org/research/staff_reports/sr1017)
 
-Liu, Z., & Nguyen, T. L. (2023). Global Supply Chain Pressures and U.S. Inflation. FRBSF Economic Letter, 2023-14, 1–6. [出版记录](https://www.frbsf.org/research-and-insights/publications/economic-letter/2023/06/global-supply-chain-pressures-and-us-inflation/)
+[2] LIU Z, NGUYEN T L. Global Supply Chain Pressures and U.S. Inflation[R]. San Francisco: Federal Reserve Bank of San Francisco, 2023. Economic Letter 2023-14. [出版记录](https://www.frbsf.org/research-and-insights/publications/economic-letter/2023/06/global-supply-chain-pressures-and-us-inflation/)
 
-Clark, T. E., & West, K. D. (2007). Approximately normal tests for equal predictive accuracy in nested models. Journal of Econometrics, 138(1), 291–311. [DOI](https://doi.org/10.1016/j.jeconom.2006.05.023)
+[3] CLARK T E, WEST K D. Approximately normal tests for equal predictive accuracy in nested models[J]. Journal of Econometrics, 2007, 138(1): 291–311. [DOI](https://doi.org/10.1016/j.jeconom.2006.05.023)
 
-Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, 6(2), 65–70. [JSTOR](https://www.jstor.org/stable/4615733)
+[4] HOLM S. A simple sequentially rejective multiple test procedure[J]. Scandinavian Journal of Statistics, 1979, 6(2): 65–70. [JSTOR](https://www.jstor.org/stable/4615733)
 
 数据入口。 [纽约联储 GSCPI](https://www.newyorkfed.org/research/policy/gscpi) 与 [FRED 商品 PCE](https://fred.stlouisfed.org/series/DGDSRG3M086SBEA)。
 

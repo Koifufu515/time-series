@@ -19,7 +19,7 @@
 
 ## 复现
 
-需要 Python 3.10、Typst、Songti SC、STIX Two Text 和 STIX Two Math。以下命令从仓库根目录起步，将数据处理重跑写入临时目录，保留已验收的原始快照和既有输出。
+需要 Python 3.10 和 Typst。最终 PDF 使用 `code/xmu_thesis/` 中的厦大毕业论文 Typst 版式，正文宋体与黑体标题使用 SimSun、SimHei，封面使用 KaiTi，西文使用 Times New Roman。macOS 生成器会从已安装的 Microsoft Word 读取中文字体。以下命令从仓库根目录起步，将数据处理重跑写入临时目录，保留已验收的原始快照和既有输出。
 
 ~~~sh
 cd '供应链压力与美国通胀'

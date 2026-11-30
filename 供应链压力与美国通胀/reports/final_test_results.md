@@ -34,7 +34,7 @@ Rebuilt data and 5 EDA CSVs are byte-identical.
 - 主规格共 168、164、158 个配对预测，AR 阶数依次为 2、1、1。按目标日期比较 AR 与 ARX 的训练元数据完全一致，恢复 2025-10、2025-11 两个旧版跳过的预测起点。
 - 测试逐起点核对训练标签截止；更改各期限起点后的输入和标签后，已生成预测与选阶结果保持一致。独立复算 RMSE、MAE、ME、改善率、Clark–West 方向、日历 HAC 与 Holm 校正。
 - 三份新预测与统计 CSV、两张新图、配置文档、Markdown 和 PDF 重跑后逐字节一致。
-- PDF 15 页，全部逐页渲染检查。核对正文、公式编号、三线表、预测图和页码，确认宋体与 STIX 数学字体已嵌入。Markdown 与 PDF 的 8 张表的 150 个小数按顺序一致。
+- PDF 按厦大毕业论文 Typst 模板重新生成，共 18 页，全部逐页渲染检查。A4 边距为上 30 mm、下 25.4 mm、左右 31.7 mm。正文为 12 pt，抽查基线间距为 18 pt。核对中英文摘要和目录的 I–IV 罗马页码、六章单独起页、正文从 1 开始、跳转目录、分章图表和公式编号。确认已嵌入 SimSun、SimHei、KaiTi 和 Times New Roman。Markdown 与 PDF 的 8 张表的 150 个小数按顺序一致。模板采用课程论文封面字段，未加入学位声明页。
 - 单元测试 38 项通过、0 失败、0 错误、0 跳过。
 
 独立实证复算及逐行对账见 [最终审计](final_audit.md)。
@@ -82,7 +82,7 @@ test_subperiod_pairs_use_target_month (test_task3_robustness.RobustnessTests) ..
 test_transformed_gscpi_drops_first_month_and_uses_only_past (test_task3_robustness.RobustnessTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 38 tests in 1.417s
+Ran 38 tests in 1.615s
 
 OK
 ```

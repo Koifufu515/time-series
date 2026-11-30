@@ -6,9 +6,8 @@ import subprocess
 import pandas as pd
 
 from ar_arx_forecast import HORIZONS, ROOT, table
-from task3_report import PREAMBLE, typst_body
+from xmu_thesis_render import MATH_NUMBER, WORD_FONTS, render
 
-TITLE = "全球供应链压力能否改善美国商品通胀预测？"
 FORMULAS = {
     "target": (r'pi_t = 100 (frac(P_t, P_(t-1)) - 1)',
                r'\pi_t=100\left(\frac{P_t}{P_{t-1}}-1\right)'),
@@ -98,20 +97,40 @@ def fields():
 
 def main():
     template = Path(__file__).with_name("ar_arx_report_template.md").read_text(encoding="utf-8")
-    for key, value in fields().items():
+    results = fields()
+    for key, value in results.items():
         template = template.replace(f"@@{key}@@", value)
     if re.search(r"@@[A-Z_]+@@", template):
         raise ValueError("Unresolved final report placeholder")
+    abstract_en = (
+        "This paper tests whether the Global Supply Chain Pressure Index (GSCPI) improves "
+        "US personal consumption expenditures (PCE) goods inflation forecasts beyond inflation's "
+        "own history. We use monthly observations from September 1997 to September 2026 and "
+        "estimate direct AR and ARX forecasts at horizons of one, three and six months. ARX adds "
+        "the contemporaneous GSCPI level to the same inflation regressors. Each horizon starts "
+        "with 180 complete training records and expands the window monthly. Across the three "
+        f"horizons, RMSE falls by {results['RMSE_GAIN'].replace('、', ', ')} and MAE falls by "
+        f"{results['MAE_GAIN'].replace('、', ', ')}. Holm-adjusted one-sided Clark–West p-values "
+        f"are {results['HOLM'].replace('、', ', ')}. The RMSE gains persist with a fixed rolling "
+        "window but disappear when first differences replace the GSCPI level. The gains are "
+        "larger from 2020 onward. The evaluation is pseudo-out-of-sample and indexed by observation "
+        "month using a revised data snapshot.\n\n"
+        "**Keywords:** goods inflation, supply chain pressure, direct multi-step forecasting, Clark–West test"
+    )
+    typst_source, body = render(template, FORMULAS, abstract_en)
+    before_body = template.split("## 1　引言", 1)[0]
+    markdown = before_body + "## Abstract\n\n" + abstract_en + "\n\n" + body
     markdown = re.sub(r"(!\[([^\]]+)\]\([^)]+\))\n(> [^\n]+)",
-                      lambda m: f"**{m[2]}**\n\n{m[3]}\n\n{m[1]}", template)
-    for number, key in enumerate(re.findall(r"@@MATH:([a-z_]+)@@", template), 1):
-        markdown = markdown.replace(f"@@MATH:{key}@@", f"$$\n{FORMULAS[key][1]}\\tag{{{number}}}\n$$")
+                      lambda m: f"**{m[2]}**\n\n{m[3]}\n\n{m[1]}", markdown)
+    for number, key in enumerate(re.findall(r"@@MATH:([a-z_]+)@@", body), 1):
+        markdown = markdown.replace(f"@@MATH:{key}@@",
+                                    f"$$\n{FORMULAS[key][1]}\\tag{{{MATH_NUMBER[str(number)]}}}\n$$")
     reports = ROOT / "reports"
-    typst_math = {key: pair[0] for key, pair in FORMULAS.items()}
-    body = typst_body(template, math=typst_math, cover_title=f"# {TITLE}")
-    preamble = PREAMBLE.replace("全球供应链压力与美国商品通胀预测", TITLE)
-    subprocess.run(["typst", "compile", "--root", str(ROOT), "-", str(reports / "final_report.pdf")],
-                   input=(preamble + body).encode("utf-8"), check=True)
+    args = ["typst", "compile", "--root", str(ROOT)]
+    if WORD_FONTS.is_dir():
+        args.extend(["--font-path", str(WORD_FONTS)])
+    subprocess.run([*args, "-", str(reports / "final_report.pdf")],
+                   input=typst_source.encode("utf-8"), check=True)
     (reports / "final_report.md").write_text(markdown, encoding="utf-8")
 
 
