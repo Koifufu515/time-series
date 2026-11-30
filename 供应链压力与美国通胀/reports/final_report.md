@@ -6,12 +6,6 @@ Can Global Supply Chain Pressure Improve U.S. Goods Inflation Forecasts?
 
 小组成员：【待填写】
 
-学号：【待填写】
-
-课程教师：【待填写】
-
-提交日期：【待填写】
-
 <!-- pagebreak -->
 
 ## 摘要
@@ -36,15 +30,15 @@ This paper tests whether the Global Supply Chain Pressure Index (GSCPI) improves
 
 ### 1.2 指标与相关研究
 
-GSCPI（Global Supply Chain Pressure Index）由纽约联储构建。Benigno 等[1]结合国际运输成本与制造业调查中交货时间、积压订单和购入库存等指标。研究者用可观测订单指标处理需求影响，再用主成分方法提取多条序列的共同变动。指数以历史均值为零标准化，单位为标准差。正值对应高于历史均值的供应链压力，负值对应较低压力。由于它汇总不同市场的共同信息，单一运输价格的个别波动对指数的解释有限，指标可为考察整体供应链状态提供统一刻度。
+GSCPI（Global Supply Chain Pressure Index）由纽约联储构建。Benigno 等<sup><a href="#ref-benigno">[1]</a></sup>结合国际运输成本与制造业调查中交货时间、积压订单和购入库存等指标。研究者用可观测订单指标处理需求影响，再用主成分方法提取多条序列的共同变动。指数以历史均值为零标准化，单位为标准差。正值对应高于历史均值的供应链压力，负值对应较低压力。由于它汇总不同市场的共同信息，单一运输价格的个别波动对指数的解释有限，指标可为考察整体供应链状态提供统一刻度。
 
-Liu 与 Nguyen[2]研究美国通胀对供应链压力冲击的动态响应，发现商品 PCE 通胀的响应比整体 PCE 更明显。这为本文将商品作为预测对象提供动机。本文的证据来自逐月模拟的两模型误差比较，所回答的问题是供应链指标能否改善预测。预测比较依赖模型、样本和指标版本，其估计对象与冲击响应不同。
+Liu 与 Nguyen<sup><a href="#ref-liu">[2]</a></sup>研究美国通胀对供应链压力冲击的动态响应，发现商品 PCE 通胀的响应比整体 PCE 更明显。这为本文将商品作为预测对象提供动机。本文的证据来自逐月模拟的两模型误差比较，所回答的问题是供应链指标能否改善预测。预测比较依赖模型、样本和指标版本，其估计对象与冲击响应不同。Bernanke 与 Blanchard<sup><a href="#ref-bernanke">[3]</a></sup>也发现，商品价格冲击和短缺在疫情早期通胀上升中发挥了作用。
 
-Clark 与 West[3]指出，当扩展模型包含基准模型时，即使额外变量没有预测信号，估计额外参数也会使预测值产生波动，直接比较样本均方预测误差会受这部分估计噪声影响。本文同时呈现实测误差和嵌套模型的检验结果，用配对误差刻画实际表现，用调整损失差检验增量信息。三个预测期限各自估计，正式判读采用 Holm[4]校正后的结果。
+Clark 与 West<sup><a href="#ref-clark-west">[4]</a></sup>指出，当扩展模型包含基准模型时，即使额外变量没有预测信号，估计额外参数也会使预测值产生波动，直接比较样本均方预测误差会受这部分估计噪声影响。本文同时呈现实测误差和嵌套模型的检验结果，用配对误差刻画实际表现，用调整损失差检验增量信息。三个预测期限各自估计，正式判读采用 Holm<sup><a href="#ref-holm">[5]</a></sup>校正后的结果。
 
 ### 1.3 比较设计与主要发现
 
-识别预测信息的设计尽量简单。AR 与 ARX 在每个期限使用相同的通胀滞后阶数、同一训练行和同一批评价月份。ARX 唯一新增的特征是预测起点的 GSCPI 水平。这个对照使误差变化可直接对应是否纳入该指标。截距和滞后系数允许按模型分别重新估计，这使两种预测都能根据各自信息集拟合条件均值。
+Stock 与 Watson<sup><a href="#ref-stock">[6]</a></sup>表明，通胀过程随时间变化，外部指标相对单变量基准的预测表现也会改变。本文据此将只含商品通胀历史的 AR 设为共同基准。AR 与 ARX 在每个期限使用相同的通胀滞后阶数、同一训练行和同一批评价月份。ARX 唯一新增的特征是预测起点的 GSCPI 水平。这个对照使误差变化可直接对应是否纳入该指标。截距和滞后系数允许按模型分别重新估计，这使两种预测都能根据各自信息集拟合条件均值。
 
 预先比较 1、3、6 个月可以观察信息在较短和较长预测距离上的表现。结果显示，在共同样本上，ARX 在三个期限的 RMSE 和 MAE 均低于 AR，且三项主检验经多重校正后仍达到 5% 水平。扩展窗与固定长度滚动窗对 RMSE 和正式检验的结论一致。将供应链状态换成变化率时，增量证据减弱。后文依次说明数据、模型与时点约束，比较全期与分期误差，并检验结果对指标形式和训练窗口的敏感性。
 
@@ -95,7 +89,7 @@ GSCPI 取纽约联储公开历史矩阵中项目冻结的版本，列标签为 2
 | GSCPI 水平 | 349 | -3.819 | 0.00272 | 0.942 | <0.010 |
 | GSCPI 月差 | 348 | -14.147 | 2.192e-26 | 0.025 | >0.100 |
 
-ADF 检验的原假设为单位根，KPSS 检验的原假设为水平平稳。两者均包含常数项，ADF 在 0 至 12 阶内按 AIC 选阶，KPSS 用自动带宽。表中的大于号、小于号标识 KPSS 表格概率的范围边界。对目标月环比，ADF 拒绝单位根，KPSS 未拒绝水平平稳。对 GSCPI 水平，两项检验均拒绝各自的原假设，压力状态可能表现出持久性或阶段变化。对 GSCPI 月差，两个检验结果都与水平平稳近似相容。
+ADF<sup><a href="#ref-said-dickey">[7]</a></sup> 检验的原假设为单位根，KPSS<sup><a href="#ref-kpss">[8]</a></sup> 检验的原假设为水平平稳。两者均包含常数项，ADF 在 0 至 12 阶内按 AIC 选阶，KPSS 用自动带宽。表中的大于号、小于号标识 KPSS 表格概率的范围边界。对目标月环比，ADF 拒绝单位根，KPSS 未拒绝水平平稳。对 GSCPI 水平，两项检验均拒绝各自的原假设，压力状态可能表现出持久性或阶段变化。对 GSCPI 月差，两个检验结果都与水平平稳近似相容。
 
 保留 GSCPI 水平是基于指标的经济含义。压力高位即使较上月回落，仍可能反映供给与物流条件紧张。月差反映当月压力变化方向；一次水平冲击持续若干期时，变化率可能已接近零。稳健性分析把两者分别放入同一类 ARX，并使每个比较各自使用同样的 AR 训练与评价日期。
 
@@ -103,7 +97,7 @@ ADF 检验的原假设为单位根，KPSS 检验的原假设为水平平稳。�
 
 ### 3.1 预测对象与嵌套模型
 
-设 t 为预测起点，h 为正整数月。模型对未来 t+h 月的商品环比 πₜ₊ₕ 建立直接回归。h=3 预测三个月后的单月通胀，其计算只使用 t+2 与 t+3 两个价格指数作为事后标签。h=1、3、6 分别估计模型，得到各自的截距和斜率。直接预测从 t 的特征一步映射到相应期限的目标，不将中间月份的预测值递归作为新输入。
+设 t 为预测起点，h 为正整数月。模型对未来 t+h 月的商品环比 πₜ₊ₕ 建立直接回归。h=3 预测三个月后的单月通胀，其计算只使用 t+2 与 t+3 两个价格指数作为事后标签。h=1、3、6 分别估计模型，得到各自的截距和斜率。直接预测从 t 的特征一步映射到相应期限的目标，不将中间月份的预测值递归作为新输入。Marcellino 等<sup><a href="#ref-marcellino">[9]</a></sup>比较了直接法与递推法，指出两者的相对表现取决于预测期限与模型设定。
 
 $$
 \pi_{t+h}=\alpha_h^{\mathrm{AR}}+\sum_{i=0}^{p_h-1}\phi_{h,i}^{\mathrm{AR}}\pi_{t-i}+\varepsilon_{h,t+h}^{\mathrm{AR}}\tag{3.1}
@@ -117,7 +111,7 @@ $$
 
 ### 3.2 共同样本和初始选阶
 
-对每个期限，先构造以特征月 s 为索引的记录。六阶候选通胀特征、GSCPI 和标签 πₛ₊ₕ 同时齐全时，记录才进入比较。两个模型在 AIC 和正式回测中使用同一完整行集合。在最初 180 条记录上分别估计 p=1 至 6 的 AR。以达到最小 AIC 的 pₕ 作为该期限固定阶数，并将其沿用至 ARX。RSS 为 AR 的残差平方和，n 为初始训练行数，参数数目包括截距、p 个滞后系数和残差方差。
+对每个期限，先构造以特征月 s 为索引的记录。六阶候选通胀特征、GSCPI 和标签 πₛ₊ₕ 同时齐全时，记录才进入比较。两个模型在 AIC 和正式回测中使用同一完整行集合。在最初 180 条记录上分别估计 p=1 至 6 的 AR。按 Akaike<sup><a href="#ref-akaike">[10]</a></sup> 信息准则，以达到最小 AIC 的 pₕ 作为该期限固定阶数，并将其沿用至 ARX。RSS 为 AR 的残差平方和，n 为初始训练行数，参数数目包括截距、p 个滞后系数和残差方差。
 
 $$
 \mathrm{AIC}_h(p)=n\left[\ln(2\pi)+1+\ln\left(\mathrm{RSS}_h(p)/n\right)\right]+2(p+2)\tag{3.3}
@@ -157,7 +151,7 @@ $$
 Z_{\mathrm{CW}}=\frac{\bar d}{\sqrt{\hat\Omega/N}},\quad \hat\Omega=\hat\gamma_0+2\sum_{k=1}^{h-1}(1-k/h)\hat\gamma_k\tag{3.6}
 $$
 
-按目标日历月计算 Bartlett 长期方差。滞后 k 只配对恰好相隔 k 个日历月的有效观测，自协方差分母为共同有效评价样本数 N，带宽为 h−1。h=1 时只使用零阶方差。随预测距离增加，相邻回归的预测误差可能重叠。带宽随期限变化是本文预先固定的处理规则。对主规格三个期限的 p 值做 Holm 校正，控制整个预测期限组的检验错误率。稳健性规格各自另做三个期限的校正，分期表只报告误差。
+采用 Newey–West<sup><a href="#ref-newey-west">[11]</a></sup> 的 Bartlett 加权方法，按目标日历月估计长期方差。滞后 k 只配对恰好相隔 k 个日历月的有效观测，自协方差分母为共同有效评价样本数 N，带宽为 h−1。h=1 时只使用零阶方差。随预测距离增加，相邻回归的预测误差可能重叠。带宽随期限变化是本文预先固定的处理规则。对主规格三个期限的 p 值做 Holm 校正，控制整个预测期限组的检验错误率。稳健性规格各自另做三个期限的校正，分期表只报告误差。
 
 ## 4　实证结果
 
@@ -262,15 +256,28 @@ $$
 
 ## 参考文献
 
-[1] BENIGNO G, DI GIOVANNI J, GROEN J J J, et al. The GSCPI: A New Barometer of Global Supply Chain Pressures[R]. New York: Federal Reserve Bank of New York, 2022. Staff Reports No. 1017. [出版记录](https://www.newyorkfed.org/research/staff_reports/sr1017)
+<a name="ref-benigno"></a> [1] BENIGNO G, DI GIOVANNI J, GROEN J J J, et al. The GSCPI: A New Barometer of Global Supply Chain Pressures[R]. New York: Federal Reserve Bank of New York, 2022. Staff Reports No. 1017. [出版记录](https://www.newyorkfed.org/research/staff_reports/sr1017)
 
-[2] LIU Z, NGUYEN T L. Global Supply Chain Pressures and U.S. Inflation[R]. San Francisco: Federal Reserve Bank of San Francisco, 2023. Economic Letter 2023-14. [出版记录](https://www.frbsf.org/research-and-insights/publications/economic-letter/2023/06/global-supply-chain-pressures-and-us-inflation/)
+<a name="ref-liu"></a> [2] LIU Z, NGUYEN T L. Global Supply Chain Pressures and U.S. Inflation[R]. San Francisco: Federal Reserve Bank of San Francisco, 2023. Economic Letter 2023-14. [出版记录](https://www.frbsf.org/research-and-insights/publications/economic-letter/2023/06/global-supply-chain-pressures-and-us-inflation/)
 
-[3] CLARK T E, WEST K D. Approximately normal tests for equal predictive accuracy in nested models[J]. Journal of Econometrics, 2007, 138(1): 291–311. [DOI](https://doi.org/10.1016/j.jeconom.2006.05.023)
+<a name="ref-bernanke"></a> [3] BERNANKE B, BLANCHARD O. What Caused the US Pandemic-Era Inflation?[J]. American Economic Journal: Macroeconomics, 2025, 17(3): 1–35. [DOI](https://doi.org/10.1257/mac.20230195)
 
-[4] HOLM S. A simple sequentially rejective multiple test procedure[J]. Scandinavian Journal of Statistics, 1979, 6(2): 65–70. [JSTOR](https://www.jstor.org/stable/4615733)
+<a name="ref-clark-west"></a> [4] CLARK T E, WEST K D. Approximately normal tests for equal predictive accuracy in nested models[J]. Journal of Econometrics, 2007, 138(1): 291–311. [DOI](https://doi.org/10.1016/j.jeconom.2006.05.023)
 
-数据入口。 [纽约联储 GSCPI](https://www.newyorkfed.org/research/policy/gscpi) 与 [FRED 商品 PCE](https://fred.stlouisfed.org/series/DGDSRG3M086SBEA)。
+<a name="ref-holm"></a> [5] HOLM S. A simple sequentially rejective multiple test procedure[J]. Scandinavian Journal of Statistics, 1979, 6(2): 65–70. [JSTOR](https://www.jstor.org/stable/4615733)
+
+<a name="ref-stock"></a> [6] STOCK J H, WATSON M W. Why Has U.S. Inflation Become Harder to Forecast?[J]. Journal of Money, Credit and Banking, 2007, 39(S1): 3–33. [DOI](https://doi.org/10.1111/j.1538-4616.2007.00014.x)
+
+<a name="ref-said-dickey"></a> [7] SAID S E, DICKEY D A. Testing for unit roots in autoregressive-moving average models of unknown order[J]. Biometrika, 1984, 71(3): 599–607. [DOI](https://doi.org/10.1093/biomet/71.3.599)
+
+<a name="ref-kpss"></a> [8] KWIATKOWSKI D, PHILLIPS P C B, SCHMIDT P, et al. Testing the null hypothesis of stationarity against the alternative of a unit root: How sure are we that economic time series have a unit root?[J]. Journal of Econometrics, 1992, 54(1–3): 159–178. [DOI](https://doi.org/10.1016/0304-4076%2892%2990104-Y)
+
+<a name="ref-marcellino"></a> [9] MARCELLINO M, STOCK J H, WATSON M W. A comparison of direct and iterated multistep AR methods for forecasting macroeconomic time series[J]. Journal of Econometrics, 2006, 135(1–2): 499–526. [DOI](https://doi.org/10.1016/j.jeconom.2005.07.020)
+
+<a name="ref-akaike"></a> [10] AKAIKE H. A new look at the statistical model identification[J]. IEEE Transactions on Automatic Control, 1974, 19(6): 716–723. [DOI](https://doi.org/10.1109/TAC.1974.1100705)
+
+<a name="ref-newey-west"></a> [11] NEWEY W K, WEST K D. A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix[J]. Econometrica, 1987, 55(3): 703–708. [DOI](https://doi.org/10.2307/1913610)
+
 
 ## 附录　成员分工、AI 使用与复现材料
 

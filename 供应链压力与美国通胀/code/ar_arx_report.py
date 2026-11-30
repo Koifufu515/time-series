@@ -100,7 +100,7 @@ def main():
     results = fields()
     for key, value in results.items():
         template = template.replace(f"@@{key}@@", value)
-    if re.search(r"@@[A-Z_]+@@", template):
+    if re.search(r"@@[A-Z_]+@@", template.replace("@@REFERENCE_LIST@@", "")):
         raise ValueError("Unresolved final report placeholder")
     abstract_en = (
         "This paper tests whether the Global Supply Chain Pressure Index (GSCPI) improves "

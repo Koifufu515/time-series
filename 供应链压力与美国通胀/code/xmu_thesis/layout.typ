@@ -68,7 +68,6 @@
 
 #let cover(info) = {
   set par(justify: false, first-line-indent: 0pt, leading: 0.6em)
-  stack(dir: ttb, spacing: 4pt, [学校编码：10384], [学　　号：#info.student-id])
   v(18mm)
   align(center)[
     #image("/code/xmu_thesis/厦门大学校名.jpeg", width: 48mm)
@@ -80,20 +79,6 @@
     #text(font: "Times New Roman", size: 16pt, weight: "bold", info.english-title)
     #v(13mm)
     #text(font: kai, size: 18pt, info.author)
-    #v(9mm)
-    #text(font: kai, size: 15pt)[
-      #grid(
-        columns: (auto, auto), align: left,
-        row-gutter: 0.8em, column-gutter: 0.5em,
-        [课程教师：], info.supervisor,
-        [学　　院：], info.college,
-        [专　　业：], info.major,
-        [小　　组：], info.group,
-        [提交日期：], info.submitted,
-      )
-    ]
-    #v(1fr)
-    #text(size: 14pt, info.cover-date)
   ]
 }
 

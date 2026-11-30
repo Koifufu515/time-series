@@ -41,6 +41,8 @@ OBJECT_NUMBER = {
                   ("2.1", "2.2", "3.1", "4.1", "4.2", "4.3", "5.1", "A.1"))),
     "图": {"1": "2.1", "2": "4.1", "3": "4.2"},
 }
+CITE = re.compile(r"\[\[([a-z0-9-]+)\]\]")
+REFERENCE = re.compile(r"^@ref ([a-z0-9-]+) ([^\n]+)\n?", re.M)
 MATH_NUMBER = dict(zip("12345678", ("2.1", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "5.1")))
 
 
@@ -57,9 +59,7 @@ def paragraphs(text):
 def front_data(title, subtitle, abstract_cn, abstract_en):
     info = {
         "title": title, "english-title": subtitle, "author": "小组成员：【待填写】",
-        "student-id": "【待填写】", "cover-label": "时 间 序 列 分 析 课 程 论 文",
-        "supervisor": "【待填写】", "college": "【待填写】", "major": "【待填写】",
-        "group": "【待填写】", "submitted": "【待填写】", "cover-date": "【待填写】", "roman": "I",
+        "cover-label": "时 间 序 列 分 析 课 程 论 文", "roman": "I",
     }
     literals = ",\n".join(f"  {key}: {quote(value)}" for key, value in info.items())
     return (f"#let thesis = (\n{literals},\n)\n"
@@ -84,7 +84,45 @@ def table_source(lines, title, appendix):
             f'supplement: [表], caption: {inline(title)}{appendix_number})')
 
 
-def body_source(body, formulas):
+def citations(body):
+    entries = REFERENCE.findall(body)
+    texts = dict(entries)
+    keys = list(dict.fromkeys(CITE.findall(body)))
+    if len(texts) != len(entries) or set(keys) != set(texts):
+        raise ValueError("Each bibliography entry needs a unique key and a text citation")
+    return {key: (i, texts[key]) for i, key in enumerate(keys, 1)}
+
+
+def citing_inline(line, references):
+    parts = []
+    cursor = 0
+    for match in CITE.finditer(line):
+        if cursor < match.start():
+            parts.append(inline(line[cursor:match.start()]))
+        key = match[1]
+        number = references[key][0]
+        parts.append(f'link(label("ref-{key}"), super(text("[{number}]")))')
+        cursor = match.end()
+    if cursor < len(line):
+        parts.append(inline(line[cursor:]))
+    return " + ".join(parts) or "[]"
+
+
+def markdown_references(body, references):
+    def cite(match):
+        key = match[1]
+        return f'<sup><a href="#ref-{key}">[{references[key][0]}]</a></sup>'
+
+    body = CITE.sub(cite, body)
+    items = "\n\n".join(
+        f'<a name="ref-{key}"></a> [{number}] {content}'
+        for key, (number, content) in references.items()
+    )
+    return body.replace("@@BIBLIOGRAPHY@@", items)
+
+
+
+def body_source(body, formulas, references):
     out = []
     appendix = False
     source = iter(body.splitlines())
@@ -119,10 +157,13 @@ def body_source(body, formulas):
             out.append(f'#figure(image("/{path}", width: {width}), kind: image, '
                        f'supplement: [图], caption: {inline(title)})')
             out.append(f'#block[#set par(first-line-indent: 0pt); #text(size: 9pt, {inline("注：" + note)})]')
+        elif line == "@@BIBLIOGRAPHY@@":
+            for key, (number, content) in references.items():
+                out.append(f'#block({inline(f"[{number}] {content}")})#label("ref-{key}")')
         elif line.startswith("@@MATH:"):
             out.append(f"$ {formulas[line[7:-2]][0]} $")
         else:
-            out.append(f"#({inline(line)})")
+            out.append(f"#({citing_inline(line, references)})")
     return "\n\n".join(out)
 
 
@@ -131,10 +172,12 @@ def render(template, formulas, abstract_en):
     abstract_cn, _, body = rest.partition("## 1　引言")
     title, subtitle, *_ = [line.lstrip("# ") for line in header.splitlines() if line.strip()]
     body = renumber("## 1　引言" + body)
+    references = citations(body)
+    body = REFERENCE.sub("", body).replace("@@REFERENCE_LIST@@", "@@BIBLIOGRAPHY@@")
     source = "\n".join([
         front_data(title, subtitle, abstract_cn, abstract_en),
         (ASSETS / "layout.typ").read_text(encoding="utf-8"),
         (ASSETS / "front_matter.typ").read_text(encoding="utf-8"),
-        body_source(body, formulas),
+        body_source(body, formulas, references),
     ])
-    return source, body
+    return source, markdown_references(body, references)
