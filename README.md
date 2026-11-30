@@ -6,11 +6,15 @@
 - 随机森林在 3 个月原始误差排名第一，三个期限的 DM 检验均未达 5%。
 - GSCPI 水平的增量在滚动窗保留，月差证据较弱。2020 年起的分期证据更集中。本研究采用修订快照与观测月索引。
 
+## 六章论文结构
+
+摘要之后依次为引言、数据与描述性分析、实证策略与预测方法、实证结果、稳健性检验、结论。相关研究融入引言和结果讨论。文末保留参考文献及附录，附录包括补充诊断、小组贡献、AI 使用记录和复现信息。
+
 ## 文件索引
 
 - [课程原件](2026Project.pdf)
 - [最终报告 PDF](供应链压力与美国通胀/reports/final_report.pdf) · [Markdown](供应链压力与美国通胀/reports/final_report.md)
-- [课程要求核对](供应链压力与美国通胀/reports/final_checklist.md) · [汇报交接](供应链压力与美国通胀/reports/presentation_brief.md) · [测试记录](供应链压力与美国通胀/reports/final_test_results.md)
+- [课程要求核对](供应链压力与美国通胀/reports/final_checklist.md) · [汇报交接](供应链压力与美国通胀/reports/presentation_brief.md) · [论文重构测试记录](供应链压力与美国通胀/reports/task5_test_results.md) · [测试记录](供应链压力与美国通胀/reports/final_test_results.md)
 - 项目目录下，code 存模型、报告生成器和测试，data/raw 存官方快照，data/processed 存预测和统计表，figures 存图表，参考文献存论文。
 
 ## 复现
