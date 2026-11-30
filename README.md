@@ -1,46 +1,45 @@
-# Global Supply Chain Pressure and U.S. Inflation Forecasting
+# 全球供应链压力能否改善美国商品通胀预测？
 
-时间序列课程项目。用 1997-09 至 2026-09 的月度数据检验 GSCPI 是否改善美国商品 PCE 环比的 1、3、6 个月预测，并比较 AR、两种 ARX 与随机森林。
+时间序列课程项目。用 1997-09 至 2026-09 的月度数据，比较只使用商品通胀历史的 AR，与额外使用当期 GSCPI 水平的 ARX。目标为美国商品 PCE 非年化月环比，采用观测月索引的伪样本外预测。
 
-- 相对 ARX-Base，加入 GSCPI 后的全期 RMSE 分别下降 7.61%、6.70%、6.54%，Holm 校正的 Clark–West p 值分别为 0.0042、0.0276、0.0332。
-- 随机森林在 3 个月原始误差排名第一，三个期限的 DM 检验均未达 5%。
-- GSCPI 水平的增量在滚动窗保留，月差证据较弱。2020 年起的分期证据更集中。本研究采用修订快照与观测月索引。
+| 预测期限（月） | AR 阶数 | 配对预测数 | ARX 的 RMSE 改善 | MAE 改善 | Clark–West Holm p |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 2 | 168 | 5.70% | 7.69% | 0.0050 |
+| 3 | 1 | 164 | 7.87% | 5.78% | 0.0281 |
+| 6 | 1 | 158 | 5.70% | 1.18% | 0.0337 |
 
-## 六章论文结构
+固定 180 条训练记录的滚动窗保留三个期限的 RMSE 改善。改用 GSCPI 月差时，三个期限均无 RMSE 改善。分期误差改善主要见于 2020 年起的评价样本。
 
-摘要之后依次为引言、数据与描述性分析、实证策略与预测方法、实证结果、稳健性检验、结论。相关研究融入引言和结果讨论。文末保留参考文献及附录，附录包括补充诊断、小组贡献、AI 使用记录和复现信息。
+## 文件与版本
 
-## 文件索引
-
-- [课程原件](2026Project.pdf)
-- [最终报告 PDF](供应链压力与美国通胀/reports/final_report.pdf) · [Markdown](供应链压力与美国通胀/reports/final_report.md)
-- [课程要求核对](供应链压力与美国通胀/reports/final_checklist.md) · [汇报交接](供应链压力与美国通胀/reports/presentation_brief.md) · [论文重构测试记录](供应链压力与美国通胀/reports/task5_test_results.md) · [测试记录](供应链压力与美国通胀/reports/final_test_results.md)
-- 项目目录下，code 存模型、报告生成器和测试，data/raw 存官方快照，data/processed 存预测和统计表，figures 存图表，参考文献存论文。
+- [最终 PDF](供应链压力与美国通胀/reports/final_report.pdf) · [Markdown](供应链压力与美国通胀/reports/final_report.md) · [模型配置](供应链压力与美国通胀/reports/ar_arx_model_config.md)
+- [课程检查表](供应链压力与美国通胀/reports/final_checklist.md) · [汇报交接](供应链压力与美国通胀/reports/presentation_brief.md) · [最新验收记录](供应链压力与美国通胀/reports/final_test_results.md)
+- [预测](供应链压力与美国通胀/data/processed/ar_arx_forecasts.csv) · [误差与改善率](供应链压力与美国通胀/data/processed/ar_arx_metrics.csv) · [Clark–West 与 Holm](供应链压力与美国通胀/data/processed/ar_arx_cw.csv)
+- 项目目录内，`code/` 存脚本、模板和测试，`data/raw/` 存原始快照，`data/processed/` 存结果表，`figures/` 存图，`参考文献/` 存参考资料。本版的预测产物带 `ar_arx_` 前缀。原四模型报告见 [历史提交](https://github.com/Koifufu515/time-series/commit/50466b7e5dac108217459f4d2e57151698ba21b5)，对应脚本和结果仍保留用于追溯。
 
 ## 复现
 
-验收环境为 Python 3.10.11、Typst 0.15.1、Songti SC、STIX Two Text 与 STIX Two Math。依赖文件固定 Python 包版本。以下命令从仓库根目录开始，使用项目内的快照：
+需要 Python 3.10、Typst、Songti SC、STIX Two Text 和 STIX Two Math。以下命令从仓库根目录起步，将数据处理重跑写入临时目录，保留已验收的原始快照和既有输出。
 
 ~~~sh
 cd '供应链压力与美国通胀'
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r code/requirements-task2.txt
-python3 code/prepare_data.py
-python3 code/task1_eda.py
-python3 code/task2_forecast.py
-python3 code/task2_forecast.py --inference-only
-python3 code/task3_robustness.py
-python3 code/task3_report.py
+audit_dir=$(mktemp -d)
+mkdir -p "$audit_dir/data"
+cp -R data/raw "$audit_dir/data/raw"
+python3 code/prepare_data.py --root "$audit_dir"
+cmp "$audit_dir/data/monthly.csv" data/monthly.csv
+python3 code/task1_eda.py --root "$audit_dir"
+for name in monthly_task1 task1_descriptive task1_stationarity task1_gscpi_leads; do
+  cmp "$audit_dir/data/processed/$name.csv" "data/processed/$name.csv"
+done
+python3 code/ar_arx_forecast.py
+python3 code/ar_arx_report.py
 python3 -m unittest discover -s code -v
 ~~~
 
-只生成论文时，安装依赖后运行报告生成器即可，它从当前冻结的 CSV 提取数据。跨平台复现的舍入和字体渲染可能有细微差异。
-
 ## 课程提交
 
-补齐封面、成员实际贡献及 AI 使用记录中的人工核验部分。由小组确认版次后生成 ZIP，并在现场汇报前上传课程网站。对已提交的交付版本可执行：
-
-~~~sh
-git archive --format=zip --output=../time-series-course-submission.zip HEAD
-~~~
+在 [课程要求原件](2026Project.pdf) 指定时间前填写封面、4–6 位成员的实际贡献和 AI 使用后的人工核验记录，准备报告、代码与数据 ZIP，并完成现场汇报。经小组确认后可用 `git archive --format=zip --output=../time-series-course-submission.zip HEAD` 导出提交材料。

@@ -1,27 +1,49 @@
-# 最终验收与测试记录
+# 两模型最终版验收记录
 
-## 环境
+## 运行环境与命令
 
-- Python 3.10.11
-- numpy 2.2.6
-- pandas 2.3.3
-- scipy 1.15.3
-- statsmodels 0.14.6
-- scikit-learn 1.7.2
-- matplotlib 3.10.8
-- typst 0.15.1 (unknown commit)
+Python 3.10.11。主要依赖为 numpy 2.2.6、pandas 2.3.3、scipy 1.15.3、statsmodels 0.14.6、scikit-learn 1.7.2、matplotlib 3.10.8。PDF 引擎为 typst 0.15.1 (unknown commit)。
+
+```sh
+audit_dir=$(mktemp -d)
+mkdir -p "$audit_dir/data"
+cp -R data/raw "$audit_dir/data/raw"
+python3 code/prepare_data.py --root "$audit_dir"
+cmp "$audit_dir/data/monthly.csv" data/monthly.csv
+python3 code/task1_eda.py --root "$audit_dir"
+for name in monthly_task1 task1_descriptive task1_stationarity task1_gscpi_leads task1_acf_pacf; do
+  cmp "$audit_dir/data/processed/$name.csv" "data/processed/$name.csv"
+done
+python3 code/ar_arx_forecast.py
+python3 code/ar_arx_report.py
+python3 -m unittest discover -s code -v
+```
+
+数据重跑输出：
+
+```text
+946 months exported, 349 in the common window
+Task 1: 349 months, 22 ADF/KPSS rows, 54 lead correlations
+Rebuilt data and 5 EDA CSVs are byte-identical.
+```
 
 ## 验收结果
 
-- 执行 python3 -m unittest discover -s code -v，33 项通过，0 项失败。
-- 从基础快照在独立目录重算稳健性预测、统计表和图，逐字节匹配最终版。主规格推断与稳健性扩展窗口的 CW 对账通过。
-- 相比指定基线，所有数据 CSV、图表、参考文献 PDF 与课程原件保持字节一致。
-- Markdown 与 PDF 可确定性复建；核对了 14 张表、272 个小数或科学记数值和 6 张核心图。
-- A4 PDF 共 20 页，封面独立，页码自摘要开始；确认中文宋体、英文字体和数学字体嵌入，并完成逐页渲染检查。
+- 原始数据与历史实验文件保持原样。临时目录重跑复得 946 个月的月度表、349 个月的共同区间，与现存月度 CSV 逐字节一致，五份描述性分析 CSV 也逐字节一致。
+- 主规格共 168、164、158 个配对预测，AR 阶数依次为 2、1、1。按目标日期比较 AR 与 ARX 的训练元数据完全一致，恢复 2025-10、2025-11 两个旧版跳过的预测起点。
+- 测试逐起点核对训练标签截止；更改各期限起点后的输入和标签后，已生成预测与选阶结果保持一致。独立复算 RMSE、MAE、ME、改善率、Clark–West 方向、日历 HAC 与 Holm 校正。
+- 三份新预测与统计 CSV、两张新图、配置文档、Markdown 和 PDF 重跑后逐字节一致。
+- PDF 15 页，全部逐页渲染检查。核对正文、公式编号、三线表、预测图和页码，确认宋体与 STIX 数学字体已嵌入。Markdown 与 PDF 的 8 张表的 150 个小数按顺序一致。
+- 单元测试 38 项通过、0 失败、0 错误、0 跳过。
 
-## 原始测试输出
+## 单元测试实际输出
 
-~~~text
+```text
+test_dates_pairs_and_exact_training_rows (test_ar_arx_forecast.FinalForecastTests) ... ok
+test_features_and_target_in_calendar_order (test_ar_arx_forecast.FinalForecastTests) ... ok
+test_future_data_changes_cannot_affect_the_current_forecast (test_ar_arx_forecast.FinalForecastTests) ... ok
+test_main_restores_missing_control_months_and_orders (test_ar_arx_forecast.FinalForecastTests) ... ok
+test_metrics_and_cw_independently_from_csv (test_ar_arx_forecast.FinalForecastTests) ... ok
 test_all_candidate_rates (test_prepare_data.AuditTests) ... ok
 test_calendar_and_source_values (test_prepare_data.AuditTests) ... ok
 test_calendar_gap_does_not_become_one_month_change (test_prepare_data.AuditTests) ... ok
@@ -57,7 +79,11 @@ test_subperiod_pairs_use_target_month (test_task3_robustness.RobustnessTests) ..
 test_transformed_gscpi_drops_first_month_and_uses_only_past (test_task3_robustness.RobustnessTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 0.745s
+Ran 38 tests in 1.428s
 
 OK
-~~~
+```
+
+## 研究与课程待办
+
+观测月与历史实际发布日期并不等同。仍需重建首次发布版本和历史可用信息集后才可评价严格实时表现。小组须填封面、个人实际贡献与 AI 使用后的人工复核记录，并在汇报前提交课程材料。

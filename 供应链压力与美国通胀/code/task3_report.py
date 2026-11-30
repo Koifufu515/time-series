@@ -1,4 +1,4 @@
-"""Build the course report Markdown and its equivalent A4 PDF from the project results."""
+"""Build the historical four-model report and provide shared Typst formatting."""
 import json
 from pathlib import Path
 import re
@@ -184,9 +184,9 @@ PREAMBLE = r'''
 '''
 
 
-def typst_body(markdown):
+def typst_body(markdown, math=MATH, cover_title="# 全球供应链压力"):
     lines = markdown.splitlines()
-    has_cover = markdown.startswith("# 全球供应链压力")
+    has_cover = markdown.startswith(cover_title)
     result = ["#v(42mm)", "#align(center)[", "#set par(justify: false)"] if has_cover else []
     i = 0
     while i < len(lines):
@@ -200,7 +200,7 @@ def typst_body(markdown):
                 has_cover = False
             result.append("#pagebreak(weak: true)")
         elif text.startswith("@@MATH:"):
-            result.append("$ " + MATH[text[7:-2]] + " $")
+            result.append("$ " + math[text[7:-2]] + " $")
         elif text.startswith("| "):
             block = [text]
             while i < len(lines) and lines[i].startswith("| "):
@@ -292,11 +292,11 @@ def main():
         markdown = markdown.replace(f"@@MATH:{key}@@", "$$\n" + MD_MATH[key]
                                     + f"\\tag{{{number}}}\n$$")
     # A project-root-relative path is retained for each embedded figure.
-    subprocess.run(["typst", "compile", "--root", str(ROOT), "-", str(target / "final_report.pdf")],
+    subprocess.run(["typst", "compile", "--root", str(ROOT), "-", str(target / "task3_legacy_report.pdf")],
                    input=(PREAMBLE + body).encode("utf-8"), check=True)
     markdown = re.sub(r"(!\[([^\]]+)\]\([^)]+\))\n(> [^\n]+)",
                       lambda m: f"**{m[2]}**\n\n{m[3]}\n\n{m[1]}", markdown)
-    (target / "final_report.md").write_text(markdown, encoding="utf-8")
+    (target / "task3_legacy_report.md").write_text(markdown, encoding="utf-8")
 
 
 if __name__ == "__main__":
