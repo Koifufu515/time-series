@@ -7,7 +7,7 @@
 #let margins = (top: 30mm, bottom: 25.4mm, x: 31.7mm)
 
 #set document(title: thesis.title, author: thesis.author, date: none)
-#set text(font: song, size: 12pt, lang: "zh", region: "CN")
+#set text(font: song, size: 12pt, lang: if thesis.at("english-only", default: false) { "en" } else { "zh" }, region: if thesis.at("english-only", default: false) { "US" } else { "CN" })
 #set page(paper: "a4", margin: margins)
 #set par(justify: true, leading: 0.5em, spacing: 0.5em,
   first-line-indent: (amount: 2em, all: true))
@@ -18,7 +18,7 @@
 #let chinese-heading-number(..numbers) = {
   let ns = numbers.pos()
   if ns.len() == 1 {
-    [第#numbering("一", ns.first())章#h(0.8em)]
+    if thesis.at("english-only", default: false) { [Chapter #ns.first()#h(0.8em)] } else { [第#numbering("一", ns.first())章#h(0.8em)] }
   } else {
     [#numbering("1.1", ..ns)#h(0.6em)]
   }
@@ -70,13 +70,19 @@
   set par(justify: false, first-line-indent: 0pt, leading: 0.6em)
   v(18mm)
   align(center)[
-    #image("/code/xmu_thesis/厦门大学校名.jpeg", width: 48mm)
+    #if thesis.at("english-only", default: false) {
+      text(size: 18pt, weight: "bold")[Xiamen University]
+    } else {
+      image("/code/xmu_thesis/厦门大学校名.jpeg", width: 48mm)
+    }
     #v(8mm)
     #text(size: 22pt, weight: "bold")[#info.cover-label]
     #v(14mm)
     #text(font: hei, size: 18pt, weight: "bold", info.title)
     #v(4mm)
-    #text(font: "Times New Roman", size: 16pt, weight: "bold", info.english-title)
+    #if not thesis.at("english-only", default: false) {
+      text(font: "Times New Roman", size: 16pt, weight: "bold", info.english-title)
+    }
     #v(13mm)
     #text(font: kai, size: 18pt, info.author)
   ]
