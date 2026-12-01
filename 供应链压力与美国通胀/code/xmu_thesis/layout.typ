@@ -68,14 +68,16 @@
 
 #let cover(info) = {
   set par(justify: false, first-line-indent: 0pt, leading: 0.6em)
-  v(18mm)
+  if not thesis.at("english-only", default: false) { v(18mm) }
   align(center)[
     #if thesis.at("english-only", default: false) {
-      // Match the original 48 mm wordmark's footprint and blue ink.
-      block(width: 48mm, height: 48mm * 41 / 150)[
-        #align(center + horizon, text(font: "Times New Roman", size: 16pt,
-          weight: "bold", fill: rgb("#143468"))[Xiamen University])
+      // The original emblem has white margins. Position the retained asset inside the brand area.
+      block(width: 48mm, height: 28mm)[
+        #place(center + horizon, image("/code/xmu_thesis/xmu-emblem.png", width: 47mm,
+          alt: "Xiamen University emblem"))
       ]
+      text(font: "Times New Roman", size: 16pt, weight: "bold",
+        fill: rgb("#143468"))[Xiamen University]
     } else {
       image("/code/xmu_thesis/厦门大学校名.jpeg", width: 48mm)
     }
