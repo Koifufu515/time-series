@@ -92,7 +92,12 @@
     #text(font: "Times New Roman", size: 16pt, weight: "bold",
       if thesis.at("english-only", default: false) { info.title } else { info.english-title })
     #v(13mm)
-    #text(font: kai, size: 18pt, info.author)
+    #if thesis.at("english-only", default: false) {
+      let (label, names) = info.author.split(": ")
+      text(font: kai, size: 18pt)[#label:#linebreak()#text(size: 16pt, names)]
+    } else {
+      text(font: kai, size: 18pt, info.author)
+    }
   ]
 }
 

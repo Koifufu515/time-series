@@ -2,7 +2,7 @@
 
 *Time Series Analysis — Course Project*
 
-**Group Members:** [To be completed]
+**Group Members:** Zhang Wantai, Jiang Ying, Lai Yidi, Fu Yuanqiu, Yang Xinying
 
 ## Abstract
 
