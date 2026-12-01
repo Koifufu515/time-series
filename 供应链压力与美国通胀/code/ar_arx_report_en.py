@@ -19,6 +19,7 @@ EQUATIONS = {
     "3.6": r'Z_("CW") = frac(overline(d), sqrt(hat(Omega)/N))',
     "5.1": FORMULAS["difference"][0],
 }
+LIST_MARKER = re.compile(r"^(-|[1-9]\d*\.) ")
 DISPLAY = {
     "s+h": r's+h <= t',
     "MAE": r'"MAE" = frac(1,N) sum_t abs(e_t)',
@@ -64,7 +65,7 @@ def content(text):
     caption = ""
 
     paragraphs = text.strip().split("\n\n")
-    for par in paragraphs:
+    for i, par in enumerate(paragraphs):
         if par.startswith("$$\n"):
             expr = par.splitlines()[1]
             tag = re.search(r"\\tag\{([\d.]+)\}", expr)
@@ -114,8 +115,12 @@ def content(text):
         elif par.startswith("<a name="):
             number, reference = re.fullmatch(r'<a name="ref-(\d+)"></a> (.+)', par).groups()
             yield f'#block({prose(reference)})#label("ref-{number}")'
-        elif par.startswith("- "):
-            yield "\n".join(f'- #({prose(line[2:])})' for line in par.splitlines())
+        elif marker := LIST_MARKER.match(par):
+            kind = "list" if marker[1] == "-" else "enum"
+            items = ", ".join(prose(LIST_MARKER.sub("", line)) for line in par.splitlines())
+            yield f'#{kind}(indent: 0pt, {items})'
+        elif i + 1 < len(paragraphs) and LIST_MARKER.match(paragraphs[i + 1]):
+            yield f'#block(sticky: true)[#set par(first-line-indent: 0pt); #({prose(par)})]'
         else:
             yield f'#({prose(par)})'
 
