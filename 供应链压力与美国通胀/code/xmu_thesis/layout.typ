@@ -112,10 +112,15 @@
 }
 
 #let toc-row(title, page, level, dest) = block(
-  width: 100%, above: if level == 1 { 6pt } else { 3pt },
+  width: 100%,
+  above: if thesis.at("english-only", default: false) {
+    if level == 1 { 14pt } else { 8pt }
+  } else {
+    if level == 1 { 6pt } else { 3pt }
+  },
 )[
   #set par(justify: false, first-line-indent: 0pt)
-  #set text(size: if level == 1 { 14pt } else { 12pt })
+  #set text(size: if level == 1 { 14pt } else if thesis.at("english-only", default: false) { 11.5pt } else { 12pt })
   #pad(left: (level - 1) * 1.5em)[
     #link(dest, title)#h(0.45em)#box(width: 1fr, repeat(gap: 0.15em)[.])#h(0.45em)#link(dest, page)
   ]
@@ -130,7 +135,13 @@
       let prefix = if entry.numbering == none { [] }
         else if entry.level == 1 { [Chapter #ns.first()#h(0.6em)] }
         else { [#numbering("1.1", ..ns)#h(0.6em)] }
-      let title = if i < titles.len() { titles.at(i).value } else { entry.body }
+      let title = if thesis.at("english-only", default: false) {
+        entry.body
+      } else if i < titles.len() {
+        titles.at(i).value
+      } else {
+        entry.body
+      }
       toc-row(prefix + title, numbering("1", counter(page).at(dest).first()), entry.level, dest)
     }
   }
