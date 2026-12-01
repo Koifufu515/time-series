@@ -71,18 +71,24 @@
   v(18mm)
   align(center)[
     #if thesis.at("english-only", default: false) {
-      text(size: 18pt, weight: "bold")[Xiamen University]
+      // Match the original 48 mm wordmark's footprint and blue ink.
+      block(width: 48mm, height: 48mm * 41 / 150)[
+        #align(center + horizon, text(font: "Times New Roman", size: 16pt,
+          weight: "bold", fill: rgb("#143468"))[Xiamen University])
+      ]
     } else {
       image("/code/xmu_thesis/厦门大学校名.jpeg", width: 48mm)
     }
     #v(8mm)
     #text(size: 22pt, weight: "bold")[#info.cover-label]
     #v(14mm)
-    #text(font: hei, size: 18pt, weight: "bold", info.title)
-    #v(4mm)
+    #if thesis.at("english-only", default: false) { v(18pt * 1.6) }
     #if not thesis.at("english-only", default: false) {
-      text(font: "Times New Roman", size: 16pt, weight: "bold", info.english-title)
+      text(font: hei, size: 18pt, weight: "bold", info.title)
     }
+    #v(4mm)
+    #text(font: "Times New Roman", size: 16pt, weight: "bold",
+      if thesis.at("english-only", default: false) { info.title } else { info.english-title })
     #v(13mm)
     #text(font: kai, size: 18pt, info.author)
   ]
