@@ -114,7 +114,7 @@
 #let toc-row(title, page, level, dest) = block(
   width: 100%,
   above: if thesis.at("english-only", default: false) {
-    if level == 1 { 14pt } else { 8pt }
+    if level == 1 { 20pt } else { 12pt }
   } else {
     if level == 1 { 6pt } else { 3pt }
   },
