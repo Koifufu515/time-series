@@ -387,19 +387,11 @@ Each robustness specification is adjusted separately across its own three foreca
 | 6 months | AR    | 0.4620 | 0.3382 | +0.0336 | —                | —               |
 | 6 months | ARX   | 0.4356 | 0.3342 | -0.0528 | 5.70%            | 1.18%           |
 
-The results show that incorporating the GSCPI reduces both RMSE and MAE at all three forecasting horizons.
+The results show that incorporating the GSCPI reduces both RMSE and MAE at all three forecasting horizons. For RMSE, the improvements are 5.70%, 7.87%, and 5.70% at the one-, three-, and six-month horizons, respectively. The largest RMSE improvement occurs at the three-month horizon. For MAE, the corresponding improvements are 7.69%, 5.78%, and 1.18%. The largest reduction occurs at the one-month horizon, while the improvement at six months is relatively small.
 
-For RMSE, the improvements are 5.70%, 7.87%, and 5.70% at the one-, three-, and six-month horizons, respectively. The largest RMSE improvement occurs at the three-month horizon.
+The different rankings across RMSE and MAE reflect the distinct ways in which the two measures penalize forecast errors. A larger RMSE improvement may partly result from improvements in a relatively small number of large forecast errors. The evaluation samples also begin in different months across horizons, meaning that differences in improvement rates reflect both forecasting distance and the corresponding evaluation period.
 
-For MAE, the corresponding improvements are 7.69%, 5.78%, and 1.18%. The largest reduction occurs at the one-month horizon, while the improvement at six months is relatively small.
-
-The different rankings across RMSE and MAE reflect the distinct ways in which the two measures penalize forecast errors. A larger RMSE improvement may partly result from improvements in a relatively small number of large forecast errors.
-
-The evaluation samples also begin in different months across horizons, meaning that differences in improvement rates reflect both forecasting distance and the corresponding evaluation period.
-
-The mean errors provide additional information about forecast bias. Across all three horizons, the AR model has a positive mean error, whereas the ARX model has a negative mean error. Thus, although incorporating the GSCPI reduces overall forecast errors, it also changes the direction of average forecast bias.
-
-For practical forecasting applications, this suggests that ME should be considered alongside RMSE and MAE rather than relying on a single aggregate accuracy measure.
+The mean errors provide additional information about forecast bias. Across all three horizons, the AR model has a positive mean error, whereas the ARX model has a negative mean error. Thus, although incorporating the GSCPI reduces overall forecast errors, it also changes the direction of average forecast bias. For practical forecasting applications, this suggests that ME should be considered alongside RMSE and MAE rather than relying on a single aggregate accuracy measure.
 
 **Figure 4.1. Actual and Predicted U.S. PCE Goods Inflation**
 
@@ -407,11 +399,7 @@ For practical forecasting applications, this suggests that ME should be consider
 
 *The substantial decline and subsequent rebound around 2020 are difficult for both models to track. The ARX forecasts are closer to actual inflation in several periods.*
 
-Figure 4.1 aligns actual inflation with the corresponding out-of-sample forecasts by target month.
-
-The sharp decline and subsequent rebound in 2020 cause both models to deviate substantially from realized inflation in several months. At longer forecasting horizons, shocks occurring after the forecast origin are more difficult to anticipate because the models have access to less information about the developments that will eventually affect prices.
-
-The figure displays forecast paths rather than confidence intervals. Visual differences should therefore be interpreted together with the paired forecast error statistics in Table 4.1.
+Figure 4.1 aligns actual inflation with the corresponding out-of-sample forecasts by target month. The sharp decline and subsequent rebound in 2020 cause both models to deviate substantially from realized inflation in several months. At longer forecasting horizons, shocks occurring after the forecast origin are more difficult to anticipate because the models have access to less information about the developments that will eventually affect prices. The figure displays forecast paths rather than confidence intervals. Visual differences should therefore be interpreted together with the paired forecast error statistics in Table 4.1.
 
 ### 4.2 Statistical Evidence from the Clark–West Test
 
@@ -423,13 +411,7 @@ The figure displays forecast paths rather than confidence intervals. Visual diff
 | 3 months | 164 | 2       | 0.05054                       | 2.196        | 0.0140            | 0.0281                |
 | 6 months | 158 | 5       | 0.06292                       | 1.828        | 0.0337            | 0.0337                |
 
-The mean adjusted loss differentials are positive at all three horizons.
-
-After applying the Holm correction, the p-values are 0.0050, 0.0281, and 0.0337. All three remain below the 5% significance threshold.
-
-These results provide statistical evidence that incorporating the GSCPI improves predictive performance beyond the information contained in historical goods inflation.
-
-The findings are consistent with the reductions in RMSE and MAE reported in Table 4.1.
+The mean adjusted loss differentials are positive at all three horizons. After applying the Holm correction, the p-values are 0.0050, 0.0281, and 0.0337. All three remain below the 5% significance threshold. These results provide statistical evidence that incorporating the GSCPI improves predictive performance beyond the information contained in historical goods inflation. The findings are consistent with the reductions in RMSE and MAE reported in Table 4.1.
 
 It is worth noting that the magnitude of the mean adjusted loss differential is not directly comparable to the percentage reduction in RMSE. The Clark–West statistic also depends on the estimated variance and autocorrelation of the adjusted loss differential. A larger mean differential therefore does not necessarily imply a smaller p-value.
 
@@ -439,13 +421,9 @@ It is worth noting that the magnitude of the mean adjusted loss differential is 
 
 *All three cumulative squared-error difference series end above zero, with more persistent improvements appearing after 2020.*
 
-Figure 4.2 plots the cumulative difference between the squared forecast errors of the AR and ARX models.
+Figure 4.2 plots the cumulative difference between the squared forecast errors of the AR and ARX models. An upward movement indicates that the ARX model has accumulated a smaller squared forecast error over that period. A temporary decline indicates that the relative advantage can reverse in individual months.
 
-An upward movement indicates that the ARX model has accumulated a smaller squared forecast error over that period. A temporary decline indicates that the relative advantage can reverse in individual months.
-
-The figure uses the unadjusted squared-error difference. Formal statistical inference is based on the adjusted loss differential and the Clark–West results in Table 4.2.
-
-Since the three forecasting horizons have different starting dates, their final cumulative values also reflect different evaluation sample lengths. The figure is therefore most useful for examining when the relative forecasting advantage emerges rather than comparing the final cumulative values directly.
+The figure uses the unadjusted squared-error difference. Formal statistical inference is based on the adjusted loss differential and the Clark–West results in Table 4.2. Since the three forecasting horizons have different starting dates, their final cumulative values also reflect different evaluation sample lengths. The figure is therefore most useful for examining when the relative forecasting advantage emerges rather than comparing the final cumulative values directly.
 
 ### 4.3 Descriptive Comparison Before and After 2020
 
@@ -460,19 +438,9 @@ Since the three forecasting horizons have different starting dates, their final 
 | 6 months | Pre-2020    | 77 | 0.3689  | 0.3666   | 0.61%            | -2.20%          |
 | 6 months | 2020 onward | 81 | 0.5357  | 0.4924   | 8.08%            | 3.32%           |
 
-We divide the evaluation sample according to the target month, using January 2020 as the dividing date.
+We divide the evaluation sample according to the target month, using January 2020 as the dividing date. Before 2020, the RMSE differences between AR and ARX are relatively small across all three horizons. The MAE of ARX is slightly higher than that of AR at each horizon. From 2020 onward, however, the ARX model achieves lower RMSE and MAE at all three horizons. The largest RMSE improvement occurs at the three-month horizon, reaching approximately 12.24%. At the same time, absolute forecast errors are higher for both models in the post-2020 period, suggesting that goods inflation became more difficult to forecast during this period.
 
-Before 2020, the RMSE differences between AR and ARX are relatively small across all three horizons. The MAE of ARX is slightly higher than that of AR at each horizon.
-
-From 2020 onward, however, the ARX model achieves lower RMSE and MAE at all three horizons. The largest RMSE improvement occurs at the three-month horizon, reaching approximately 12.24%.
-
-At the same time, absolute forecast errors are higher for both models in the post-2020 period, suggesting that goods inflation became more difficult to forecast during this period.
-
-The larger improvements may reflect the increased variation in supply chain conditions and the greater relevance of the GSCPI during periods of substantial supply chain disruption. However, these results are descriptive and do not establish that the pandemic caused the improvement in predictive performance.
-
-We do not formally test whether the relative forecasting advantage differs between the two periods, nor do we interpret January 2020 as an estimated structural break.
-
-The results instead suggest that the predictive usefulness of supply chain information may vary across economic environments and should be reassessed as new data become available.
+The larger improvements may reflect the increased variation in supply chain conditions and the greater relevance of the GSCPI during periods of substantial supply chain disruption. However, these results are descriptive and do not establish that the pandemic caused the improvement in predictive performance. We do not formally test whether the relative forecasting advantage differs between the two periods, nor do we interpret January 2020 as an estimated structural break. The results instead suggest that the predictive usefulness of supply chain information may vary across economic environments and should be reassessed as new data become available.
 
 ## 5. Robustness Analysis
 
@@ -484,11 +452,7 @@ $$
 \Delta G_t=G_t-G_{t-1} \tag{5.1}
 $$
 
-Unlike the level, which reflects the prevailing state of supply chain pressure, the first difference measures whether pressure has increased or decreased relative to the previous month.
-
-We replace $G_t$ in the ARX model with $\Delta G_t$, keeping the remaining forecasting design unchanged.
-
-Because the first GSCPI observation cannot be differenced, the initial training sample begins one month later. The same requirement of 180 complete training observations is maintained, and the selected AR orders remain 2, 1, and 1 across the three horizons.
+Unlike the level, which reflects the prevailing state of supply chain pressure, the first difference measures whether pressure has increased or decreased relative to the previous month. We replace $G_t$ in the ARX model with $\Delta G_t$, keeping the remaining forecasting design unchanged. Because the first GSCPI observation cannot be differenced, the initial training sample begins one month later. The same requirement of 180 complete training observations is maintained, and the selected AR orders remain 2, 1, and 1 across the three horizons.
 
 **Table 5.1. Sensitivity to the GSCPI Transformation and Training Window**
 
@@ -501,61 +465,35 @@ Because the first GSCPI observation cannot be differenced, the initial training 
 | 6 months | Expanding, GSCPI difference | 157 | 0.4633  | 0.4636   | -0.06%           | -0.13%          | 1.0000       |
 | 6 months | Rolling, GSCPI level        | 158 | 0.4678  | 0.4446   | 4.95%            | -0.18%          | 0.0385       |
 
-When the GSCPI level is replaced with its first difference, the ARX model does not improve RMSE at any of the three horizons.
+When the GSCPI level is replaced with its first difference, the ARX model does not improve RMSE at any of the three horizons. The corresponding Holm-adjusted p-values are all equal to 1.0000, indicating no statistically significant evidence of incremental predictive value under this specification. The three-month MAE decreases slightly, but the magnitude is small and does not offset the absence of RMSE improvement.
 
-The corresponding Holm-adjusted p-values are all equal to 1.0000, indicating no statistically significant evidence of incremental predictive value under this specification.
-
-The three-month MAE decreases slightly, but the magnitude is small and does not offset the absence of RMSE improvement.
-
-These findings suggest that the level of supply chain pressure may contain information that is not captured by its month-to-month changes alone.
-
-In particular, a supply chain disruption may continue to affect production and delivery conditions even after the GSCPI begins to decline. A first-difference specification may therefore fail to capture the predictive information associated with a persistently elevated pressure level.
+These findings suggest that the level of supply chain pressure may contain information that is not captured by its month-to-month changes alone. In particular, a supply chain disruption may continue to affect production and delivery conditions even after the GSCPI begins to decline. A first-difference specification may therefore fail to capture the predictive information associated with a persistently elevated pressure level.
 
 Because the level and first-difference specifications have different initial observations and evaluation starting dates, their results are interpreted primarily through the paired ARX-versus-AR comparisons within each specification.
 
 ### 5.2 Fixed-Length Rolling-Window Estimation
 
-The main specification uses an expanding window, which retains all available historical training observations as the forecast origin advances.
+The main specification uses an expanding window, which retains all available historical training observations as the forecast origin advances. As an alternative, we consider a fixed-length rolling window containing the most recent 180 complete training observations at each forecast origin. Under this approach, older observations are gradually removed as new observations become available. The number of training observations therefore remains constant throughout the forecasting exercise.
 
-As an alternative, we consider a fixed-length rolling window containing the most recent 180 complete training observations at each forecast origin.
+The two approaches differ in how much historical information they retain. An expanding window uses the full available history and may provide more stable parameter estimates. A rolling window places relatively greater emphasis on recent observations and may adapt more quickly to changes in the economic environment, although it uses fewer observations than the expanding window once the latter has grown beyond 180 records.
 
-Under this approach, older observations are gradually removed as new observations become available. The number of training observations therefore remains constant throughout the forecasting exercise.
+The results in Table 5.1 show that the ARX model continues to improve RMSE under the rolling-window specification. The reductions are approximately 4.52%, 7.49%, and 4.95% at the one-, three-, and six-month horizons, respectively. All three comparisons remain statistically significant after Holm adjustment. However, the six-month MAE increases slightly by 0.18%, indicating that the forecasting advantage depends partly on the choice of loss function.
 
-The two approaches differ in how much historical information they retain.
-
-An expanding window uses the full available history and may provide more stable parameter estimates. A rolling window places relatively greater emphasis on recent observations and may adapt more quickly to changes in the economic environment, although it uses fewer observations than the expanding window once the latter has grown beyond 180 records.
-
-The results in Table 5.1 show that the ARX model continues to improve RMSE under the rolling-window specification.
-
-The reductions are approximately 4.52%, 7.49%, and 4.95% at the one-, three-, and six-month horizons, respectively. All three comparisons remain statistically significant after Holm adjustment.
-
-However, the six-month MAE increases slightly by 0.18%, indicating that the forecasting advantage depends partly on the choice of loss function.
-
-Overall, the rolling-window results provide additional evidence that the predictive contribution of the GSCPI level is not entirely dependent on the expanding-window estimation strategy.
-
-The robustness results should nevertheless be interpreted as evidence within alternative forecasting specifications rather than as proof that one training-window approach is universally superior.
+Overall, the rolling-window results provide additional evidence that the predictive contribution of the GSCPI level is not entirely dependent on the expanding-window estimation strategy. The robustness results should nevertheless be interpreted as evidence within alternative forecasting specifications rather than as proof that one training-window approach is universally superior.
 
 ## 6. Conclusion
 
-This paper examines whether the Global Supply Chain Pressure Index improves forecasts of U.S. PCE goods inflation beyond the information contained in inflation's own historical dynamics.
+This paper examines whether the Global Supply Chain Pressure Index improves forecasts of U.S. PCE goods inflation beyond the information contained in inflation's own historical dynamics. We compare a univariate autoregressive benchmark with an extended autoregressive model that incorporates the GSCPI level observed at the forecast origin.
 
-We compare a univariate autoregressive benchmark with an extended autoregressive model that incorporates the GSCPI level observed at the forecast origin.
+Using direct multi-step forecasts at one-, three-, and six-month horizons, we find that the ARX model consistently achieves lower RMSE and MAE than the AR benchmark in the main expanding-window specification. The reductions in RMSE are 5.70%, 7.87%, and 5.70%, respectively. The corresponding one-sided Clark–West tests remain statistically significant after Holm adjustment, with adjusted p-values below 0.05 at all three horizons.
 
-Using direct multi-step forecasts at one-, three-, and six-month horizons, we find that the ARX model consistently achieves lower RMSE and MAE than the AR benchmark in the main expanding-window specification.
-
-The reductions in RMSE are 5.70%, 7.87%, and 5.70%, respectively. The corresponding one-sided Clark–West tests remain statistically significant after Holm adjustment, with adjusted p-values below 0.05 at all three horizons.
-
-The findings are also robust to replacing the expanding window with a fixed-length rolling window, although the six-month MAE increases slightly under the rolling specification.
-
-By contrast, replacing the GSCPI level with its first difference eliminates the observed RMSE improvements. This suggests that the prevailing state of supply chain pressure may contain more useful forecasting information than its month-to-month changes alone.
+The findings are also robust to replacing the expanding window with a fixed-length rolling window, although the six-month MAE increases slightly under the rolling specification. By contrast, replacing the GSCPI level with its first difference eliminates the observed RMSE improvements. This suggests that the prevailing state of supply chain pressure may contain more useful forecasting information than its month-to-month changes alone.
 
 The descriptive comparison across periods further indicates that the predictive gains are concentrated in the post-2020 evaluation sample. This pattern is consistent with the greater variation in supply chain conditions observed after 2020, although the analysis does not establish a causal relationship between the pandemic and the change in predictive performance.
 
 The main implication is that information about global supply chain conditions can complement the historical dynamics of goods inflation. Monitoring only past price movements may therefore leave out information about ongoing supply-side pressures that has not yet been fully reflected in consumer prices.
 
-Several limitations should be acknowledged.
-
-First, the analysis uses revised historical data aligned by observation month. Historical first-release dates and real-time data vintages have not been fully reconstructed. A strict real-time forecasting exercise would require rebuilding the information set available at each historical forecast origin and could produce different results, particularly at the one-month horizon.
+Several limitations should be acknowledged. First, the analysis uses revised historical data aligned by observation month. Historical first-release dates and real-time data vintages have not been fully reconstructed. A strict real-time forecasting exercise would require rebuilding the information set available at each historical forecast origin and could produce different results, particularly at the one-month horizon.
 
 Second, the findings depend on the evaluation period, variable definition, and forecasting loss function. The relatively small six-month MAE improvement under the main specification, together with its slight deterioration under the rolling-window specification, indicates that forecasting performance should not be summarized using a single metric.
 
@@ -591,17 +529,13 @@ Within these limitations, the evidence supports the conclusion that **the level 
 
 ### Appendix A.1. Group Contributions
 
-The following information should be completed by the group before submission.
-
-| Group Member | Student ID        | Main Responsibilities                                    |
-| ------------ | ----------------- | -------------------------------------------------------- |
-| Member 1     | [To be completed] | [To be completed] |
-| Member 2     | [To be completed] | [To be completed] |
-| Member 3     | [To be completed] | [To be completed] |
-| Member 4     | [To be completed] | [To be completed] |
-| Member 5     | [To be completed] | [To be completed] |
-
-The actual responsibilities and contributions should be confirmed by all group members.
+| Group Member | Student ID | Main Responsibilities |
+| --- | --- | --- |
+| Zhang Wantai | [To be completed] | Selected the research topic, located relevant literature and data, and collaborated with Jiang Ying on the empirical analysis. |
+| Jiang Ying | [To be completed] | Wrote the course report, ran the empirical analysis, and produced the corresponding figures. |
+| Lai Yidi | [To be completed] | Delivered the oral presentation. |
+| Fu Yuanqiu | [To be completed] | Co-created the presentation slides. |
+| Yang Xinying | [To be completed] | Co-created the presentation slides. |
 
 ### Appendix A.2. Use of AI-Assisted Tools
 
@@ -636,13 +570,9 @@ All empirical outputs and statistical results were checked against the generated
 | 3             | 2020 onward | 78           | 0.457               |
 | 6             | 2020 onward | 75           | 0.345               |
 
-The descriptive correlations indicate that the relationship between supply chain pressure and future goods inflation differs across periods.
+The descriptive correlations indicate that the relationship between supply chain pressure and future goods inflation differs across periods. In particular, the three-month lead correlation increases substantially in the post-2020 period relative to the pre-2020 period.
 
-In particular, the three-month lead correlation increases substantially in the post-2020 period relative to the pre-2020 period.
-
-These correlations are calculated over the broader descriptive sample, including observations outside the model estimation and evaluation periods.
-
-They should therefore be distinguished from the forecasting results in Table 4.3, which are calculated using the paired out-of-sample forecasts and classified according to their target months.
+These correlations are calculated over the broader descriptive sample, including observations outside the model estimation and evaluation periods. They should therefore be distinguished from the forecasting results in Table 4.3, which are calculated using the paired out-of-sample forecasts and classified according to their target months.
 
 ### Appendix A.4. Replication Materials
 
@@ -652,6 +582,4 @@ The main replication files are provided in the project repository:
 - `ar_arx_metrics.csv`: Forecast evaluation metrics, including RMSE, MAE, and mean error.
 - `ar_arx_cw.csv`: Clark–West test statistics, one-sided p-values, and Holm-adjusted p-values.
 
-The model configuration document records the selected lag orders, AIC values, training-sample boundaries, and forecast dates.
-
-The repository README provides the commands required to reproduce the empirical analysis. Independent reproduction and validation results are documented in `final_audit.md`.
+The model configuration document records the selected lag orders, AIC values, training-sample boundaries, and forecast dates. The repository README provides the commands required to reproduce the empirical analysis. Independent reproduction and validation results are documented in `final_audit.md`.
