@@ -104,3 +104,90 @@ python3 code/ar_arx_report_en.py
 ```
 
 The suite passed 42 tests, including the original 38 and four timing tests covering sample masks and calendar offsets, paired rows and cutoffs, future-data invariance, and independent metric and inference calculations. The separate audit reconstructed 3,848 forecast records. The English PDF has 27 pages, with a single-page contents and the new Section 5.3 and Table 5.2. Original forecast artifacts and the Chinese report match the specified baseline.
+
+
+## GSCPI timing AIC review
+
+Python 3.10.11 ran the four commands documented above in order. The three regenerated timing CSV files matched the prior version byte for byte. Actual suite totals were 43 tests, 0 failures, 0 errors and 0 skipped. The historical 38-test log is retained above.
+
+### Forecast run output
+
+```text
+| Horizon | GSCPI timing | N | RMSE gain | MAE gain | CW | Raw p | Holm p |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 month | $G_t$ | 165 | 5.81% | 7.89% | 2.946 | 0.0016 | 0.0193 |
+| 1 month | $G_{t-1}$ | 165 | 6.19% | 7.53% | 2.934 | 0.0017 | 0.0193 |
+| 1 month | $G_{t-2}$ | 165 | 3.85% | 5.13% | 2.013 | 0.0220 | 0.1763 |
+| 1 month | $G_{t-3}$ | 165 | 2.94% | 3.68% | 1.703 | 0.0443 | 0.2035 |
+| 3 months | $G_t$ | 161 | 7.99% | 5.75% | 2.174 | 0.0148 | 0.1335 |
+| 3 months | $G_{t-1}$ | 161 | 5.22% | 2.70% | 1.875 | 0.0304 | 0.2035 |
+| 3 months | $G_{t-2}$ | 161 | 5.20% | 1.81% | 1.895 | 0.0291 | 0.2035 |
+| 3 months | $G_{t-3}$ | 161 | 7.37% | 3.42% | 2.290 | 0.0110 | 0.1101 |
+| 6 months | $G_t$ | 155 | 5.66% | 1.17% | 1.823 | 0.0342 | 0.2035 |
+| 6 months | $G_{t-1}$ | 155 | 4.27% | -0.11% | 1.739 | 0.0410 | 0.2035 |
+| 6 months | $G_{t-2}$ | 155 | 2.46% | -0.24% | 1.536 | 0.0622 | 0.2035 |
+| 6 months | $G_{t-3}$ | 155 | 2.02% | -1.00% | 1.634 | 0.0511 | 0.2035 |
+```
+
+### Independent audit output
+
+```text
+h=1: 275.680456, 269.024714, 271.023848, 273.017891, 272.172720, 274.161512 -> AR(2)
+h=3: 302.297193, 304.295717, 304.049101, 305.453258, 306.943768, 306.578517 -> AR(1)
+h=6: 305.913313, 307.433245, 307.663554, 309.663523, 311.228523, 311.976165 -> AR(1)
+Verified 3848 forecast records, 24 metric rows, and 12 one-sided Clark–West tests in one Holm family.
+Independent fits, calendar cutoffs, metadata, configuration and future-data invariance agree.
+```
+
+### Complete test suite output
+
+```text
+test_dates_pairs_and_exact_training_rows (test_ar_arx_forecast.FinalForecastTests) ... ok
+test_features_and_target_in_calendar_order (test_ar_arx_forecast.FinalForecastTests) ... ok
+test_future_data_changes_cannot_affect_the_current_forecast (test_ar_arx_forecast.FinalForecastTests) ... ok
+test_main_restores_missing_control_months_and_orders (test_ar_arx_forecast.FinalForecastTests) ... ok
+test_metrics_and_cw_independently_from_csv (test_ar_arx_forecast.FinalForecastTests) ... ok
+test_common_mask_and_calendar_lags (test_ar_arx_timing.TimingTests) ... ok
+test_future_changes_leave_production_forecasts_unchanged (test_ar_arx_timing.TimingTests) ... ok
+test_identical_dates_ar_forecasts_and_information_cutoff (test_ar_arx_timing.TimingTests) ... ok
+test_metrics_clark_west_and_joint_holm (test_ar_arx_timing.TimingTests) ... ok
+test_order_selected_on_exactly_the_initial_complete_sample (test_ar_arx_timing.TimingTests) ... ok
+test_all_candidate_rates (test_prepare_data.AuditTests) ... ok
+test_calendar_and_source_values (test_prepare_data.AuditTests) ... ok
+test_calendar_gap_does_not_become_one_month_change (test_prepare_data.AuditTests) ... ok
+test_duplicate_month_stops_processing (test_prepare_data.AuditTests) ... ok
+test_calendar_and_preservation (test_task1_eda.Task1Tests) ... ok
+test_cross_correlation_direction_counts_and_windows (test_task1_eda.Task1Tests) ... ok
+test_diagnostics_record_inputs_and_lags (test_task1_eda.Task1Tests) ... ok
+test_fisher_excess_kurtosis_matches_independent_estimator (test_task1_eda.Task1Tests) ... ok
+test_missing_does_not_bridge_the_gap (test_task1_eda.Task1Tests) ... ok
+test_report_fingerprints_task0_snapshot (test_task1_eda.Task1Tests) ... ok
+test_transforms_use_only_current_and_past_calendar_values (test_task1_eda.Task1Tests) ... ok
+test_aic_and_cv_use_initial_rows_with_calendar_gap (test_task2_forecast.ForecastTests) ... ok
+test_clark_west_direction_and_one_sided_tail (test_task2_forecast.ForecastTests) ... ok
+test_clark_west_hac_reaches_h_minus_one_for_each_horizon (test_task2_forecast.ForecastTests) ... ok
+test_clark_west_hac_uses_calendar_pairs_across_gaps (test_task2_forecast.ForecastTests) ... ok
+test_clark_west_squared_forecast_difference_adjustment (test_task2_forecast.ForecastTests) ... ok
+test_delivered_forecasts_have_common_dates_and_traceable_training (test_task2_forecast.ForecastTests) ... ok
+test_dm_uses_calendar_lags_and_squared_error_direction (test_task2_forecast.ForecastTests) ... ok
+test_forecast_direction_and_history (test_task2_forecast.ForecastTests) ... ok
+test_future_mutation_cannot_change_fit_or_origin_features (test_task2_forecast.ForecastTests) ... ok
+test_pairing_rejects_misaligned_forecasts (test_task2_forecast.ForecastTests) ... ok
+test_target_month_controls_period_and_metric_sign (test_task2_forecast.ForecastTests) ... ok
+test_training_cutoff_and_missing_months (test_task2_forecast.ForecastTests) ... ok
+test_cw_pairs_by_calendar_lag_across_missing_month (test_task3_robustness.RobustnessTests) ... ok
+test_expanding_inference_matches_task2_1_exactly (test_task3_robustness.RobustnessTests) ... ok
+test_headline_target_changes_both_history_and_response (test_task3_robustness.RobustnessTests) ... ok
+test_holm_is_separate_by_family (test_task3_robustness.RobustnessTests) ... ok
+test_holm_matches_statsmodels_with_unsorted_ties (test_task3_robustness.RobustnessTests) ... ok
+test_report_renders_tables_from_results (test_task3_robustness.RobustnessTests) ... ok
+test_reported_metrics_and_cw_recalculate_from_saved_predictions (test_task3_robustness.RobustnessTests) ... ok
+test_stored_forecasts_share_dates_and_respect_training_windows (test_task3_robustness.RobustnessTests) ... ok
+test_subperiod_pairs_use_target_month (test_task3_robustness.RobustnessTests) ... ok
+test_transformed_gscpi_drops_first_month_and_uses_only_past (test_task3_robustness.RobustnessTests) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 3.080s
+
+OK
+```

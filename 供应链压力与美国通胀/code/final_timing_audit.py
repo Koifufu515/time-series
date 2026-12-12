@@ -10,7 +10,7 @@ from statsmodels.stats.multitest import multipletests
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def rebuild(monthly, h, p):
+def rebuild(monthly, h):
     start, end = pd.Period("1997-09", "M"), pd.Period("2026-09", "M")
     inflation = monthly.pce_goods_mom_pct
     pressure = monthly.gscpi
@@ -25,6 +25,10 @@ def rebuild(monthly, h, p):
     x, y = np.array(inputs), np.array(labels)
     origins = pd.PeriodIndex(dates)
     targets = origins + h
+    # statsmodels counts regressors (including the intercept) in AIC. Add
+    # the variance parameter to match the Gaussian likelihood convention.
+    scores = [sm.OLS(y[:180], x[:180, :order+1]).fit().aic + 2 for order in range(1, 7)]
+    p = int(np.argmin(scores)) + 1
     first = targets[179]
     records = []
     for i, t in enumerate(origins):
@@ -46,7 +50,7 @@ def rebuild(monthly, h, p):
                 dict(common, model="AR", gscpi_month=np.nan, prediction=ar),
                 dict(common, model="ARX", gscpi_month=str(t-k), prediction=arx),
             ])
-    return pd.DataFrame(records)
+    return pd.DataFrame(records), scores
 
 
 def recompute(forecasts):
@@ -93,8 +97,13 @@ def main():
     saved = pd.read_csv(data / "ar_arx_timing_forecasts.csv")
     config = (ROOT / "reports/ar_arx_timing_config.md").read_text()
     independent = []
-    for h, p in [(1, 2), (3, 1), (6, 1)]:
-        expected = rebuild(monthly, h, p)
+    for h, audited_order in [(1, 2), (3, 1), (6, 1)]:
+        expected, scores = rebuild(monthly, h)
+        p = int(np.argmin(scores)) + 1
+        assert p == audited_order, f"h={h}: AIC selected {p}, expected {audited_order}; investigate"
+        print(f"h={h}: " + ", ".join(f"{value:.6f}" for value in scores) + f" -> AR({p})")
+        score_row = [h, *(f"{value:.6f}" for value in scores), p]
+        assert "| " + " | ".join(map(str, score_row)) + " |" in config
         independent.append(expected)
         base = expected.loc[expected.gscpi_lag.eq(0) & expected.model.eq("AR")]
         a, b = base.iloc[0], base.iloc[-1]
@@ -107,7 +116,8 @@ def main():
         cutoff = pd.Period(a.forecast_origin, freq="M") + 18
         mutated = monthly.copy()
         mutated.loc[mutated.index > cutoff, ["gscpi", "pce_goods_mom_pct"]] += 31.
-        changed = rebuild(mutated, h, p)
+        changed, changed_scores = rebuild(mutated, h)
+        np.testing.assert_array_equal(scores, changed_scores)
         unaffected = expected.columns.drop("actual")
         check_equal(expected.loc[expected.forecast_origin.le(str(cutoff)), unaffected].reset_index(drop=True),
                     changed.loc[changed.forecast_origin.le(str(cutoff)), unaffected].reset_index(drop=True))

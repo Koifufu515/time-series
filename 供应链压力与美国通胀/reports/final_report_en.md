@@ -66,7 +66,7 @@ Following the literature on macroeconomic forecasting, including Stock and Watso
 
 The empirical results show that the ARX model achieves lower RMSE and MAE at all three horizons. The improvements are statistically significant after Holm adjustment. They remain under a fixed-length rolling-window specification but are not reproduced when the GSCPI level is replaced by its first difference.
 
-The remainder of the paper proceeds as follows. Section 2 introduces the data and examines their statistical properties. Section 3 presents the forecasting models, estimation procedure, and forecast evaluation methods. Section 4 reports the main empirical results. Section 5 examines robustness to alternative GSCPI transformations and training-window specifications. Section 6 concludes.
+The remainder of the paper proceeds as follows. Section 2 introduces the data and examines their statistical properties. Section 3 presents the forecasting models, estimation procedure, and forecast evaluation methods. Section 4 reports the main empirical results. Section 5 examines robustness to alternative GSCPI transformations and training-window specifications, and assesses sensitivity to the timing of GSCPI observations. Section 6 concludes.
 
 ## 2. Data and Descriptive Analysis
 
