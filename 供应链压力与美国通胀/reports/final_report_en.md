@@ -481,6 +481,33 @@ The results in Table 5.1 show that the ARX model continues to improve RMSE under
 
 Overall, the rolling-window results provide additional evidence that the predictive contribution of the GSCPI level is not entirely dependent on the expanding-window estimation strategy. The robustness results should nevertheless be interpreted as evidence within alternative forecasting specifications rather than as proof that one training-window approach is universally superior.
 
+### 5.3 Sensitivity to the Timing of the GSCPI
+
+The main model uses $G_t$ because it measures supply chain pressure in the month indexed by the forecast origin. This is the most recent observation under the paper's observation-month convention. It does not establish that the index had already been published at every historical forecast origin. Delivery delays, inventory adjustments, and staggered price changes can also separate the onset of supply chain pressure from its effects on retail prices, which motivates checking earlier observations.
+
+We compare four ARX specifications that add exactly one GSCPI level, $G_{t-k}$ for $k=0,1,2,3$, to the same inflation regressors. We retain the audited AR orders of 2, 1, and 1, start with 180 complete observations, and refit by OLS over expanding windows. A row enters the common sample only when all six candidate inflation lags, all four GSCPI observations, and the target at $t+h$ exist. At forecast origin $t$, estimation uses only rows with realized targets dated no later than $t$. This restriction ensures that the four ARX variants and the re-estimated AR benchmark use the same training rows, forecast dates, and realized values. The first eligible feature month is December 1997, three months after the main sample begins. Consequently, accuracy gains below are measured against the AR re-estimated on the restricted sample.
+
+**Table 5.2. Forecasting Performance under Alternative GSCPI Timing Specifications**
+
+| Horizon | GSCPI timing | N | RMSE gain | MAE gain | CW | Raw p | Holm p |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 month | $G_t$ | 165 | 5.81% | 7.89% | 2.946 | 0.0016 | 0.0193 |
+| 1 month | $G_{t-1}$ | 165 | 6.19% | 7.53% | 2.934 | 0.0017 | 0.0193 |
+| 1 month | $G_{t-2}$ | 165 | 3.85% | 5.13% | 2.013 | 0.0220 | 0.1763 |
+| 1 month | $G_{t-3}$ | 165 | 2.94% | 3.68% | 1.703 | 0.0443 | 0.2035 |
+| 3 months | $G_t$ | 161 | 7.99% | 5.75% | 2.174 | 0.0148 | 0.1335 |
+| 3 months | $G_{t-1}$ | 161 | 5.22% | 2.70% | 1.875 | 0.0304 | 0.2035 |
+| 3 months | $G_{t-2}$ | 161 | 5.20% | 1.81% | 1.895 | 0.0291 | 0.2035 |
+| 3 months | $G_{t-3}$ | 161 | 7.37% | 3.42% | 2.290 | 0.0110 | 0.1101 |
+| 6 months | $G_t$ | 155 | 5.66% | 1.17% | 1.823 | 0.0342 | 0.2035 |
+| 6 months | $G_{t-1}$ | 155 | 4.27% | -0.11% | 1.739 | 0.0410 | 0.2035 |
+| 6 months | $G_{t-2}$ | 155 | 2.46% | -0.24% | 1.536 | 0.0622 | 0.2035 |
+| 6 months | $G_{t-3}$ | 155 | 2.02% | -1.00% | 1.634 | 0.0511 | 0.2035 |
+
+Positive gains indicate lower loss than the common-sample AR benchmark. Raw p-values come from right-tailed Clark–West tests with calendar-month Bartlett HAC bandwidth $h-1$. The Holm column adjusts all 12 horizon-by-timing comparisons as one family.
+
+At one month, the one-month lag delivers a slightly larger RMSE gain than the contemporaneous value, while the contemporaneous value delivers the largest MAE gain. At three and six months, the contemporaneous value has the largest gains on both loss measures. Only the one-month forecasts using the contemporaneous or one-month-lagged GSCPI reject against the AR benchmark after the joint Holm adjustment at 5%. These tests compare each ARX with AR and do not test the differences between the timing variants. The contemporaneous value therefore remains a reasonable baseline under the observation-month convention, although its RMSE advantage does not extend to every horizon. The comparison is a sensitivity exercise, and it does not select a new model from the evaluation sample or establish historical release-time availability.
+
 ## 6. Conclusion
 
 This paper examines whether the Global Supply Chain Pressure Index improves forecasts of U.S. PCE goods inflation beyond the information contained in inflation's own historical dynamics. We compare a univariate autoregressive benchmark with an extended autoregressive model that incorporates the GSCPI level observed at the forecast origin. Using direct multi-step forecasts at one-, three-, and six-month horizons, we find that the ARX model consistently achieves lower RMSE and MAE than the AR benchmark in the main expanding-window specification. The reductions in RMSE are 5.70%, 7.87%, and 5.70%, respectively. The corresponding one-sided Clark–West tests remain statistically significant after Holm adjustment, with adjusted p-values below 0.05 at all three horizons.

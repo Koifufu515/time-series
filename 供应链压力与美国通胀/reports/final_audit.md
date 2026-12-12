@@ -44,3 +44,12 @@ python3 -m unittest discover -s code -v
 ```
 
 正式结果见 [最终 PDF](final_report.pdf)、[预测 CSV](../data/processed/ar_arx_forecasts.csv)、[误差 CSV](../data/processed/ar_arx_metrics.csv) 与 [Clark–West CSV](../data/processed/ar_arx_cw.csv)。
+
+
+## GSCPI timing sensitivity
+
+The four alternatives use one dated GSCPI level each and share the same sample with a re-estimated AR benchmark. Inflation orders are held at 2, 1, and 1. The first complete feature month is December 1997. There are 165, 161, and 155 paired forecasts per timing for the 1-, 3-, and 6-month horizons. See [the experiment configuration](ar_arx_timing_config.md) for the exact bounds and training sizes.
+
+The independent audit uses explicit calendar offsets and statsmodels OLS. It reproduced 3,848 forecast records, including repeated benchmark forecasts, 24 metric rows, and 12 Clark–West tests. It independently reconstructed the right-tailed probabilities, calendar-month Bartlett HAC and one family of 12 Holm corrections. Forecast values and training metadata through a forecast origin were invariant to changes in later data. The original data, main forecasting code, main configuration, and Chinese edition matched the corresponding 32 file objects in GitHub baseline `6e39f6a84c43277413a5476f77c6cd561a8b4711` byte for byte.
+
+The contemporaneous level has the largest RMSE gain at three and six months. At one month the one-month lag has the largest RMSE gain, while the contemporaneous level has the largest MAE gain. The two one-month comparisons using those timings are the only rejections at 5% after adjusting all 12 p-values. Each test compares one timing with the common-sample AR benchmark. It does not compare different timings directly.

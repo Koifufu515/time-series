@@ -38,6 +38,8 @@ for name in monthly_task1 task1_descriptive task1_stationarity task1_gscpi_leads
 done
 python3 code/ar_arx_forecast.py
 python3 code/ar_arx_report.py
+python3 code/ar_arx_timing.py
+python3 code/final_timing_audit.py
 python3 code/ar_arx_report_en.py
 python3 code/final_audit.py
 python3 -m unittest discover -s code -v

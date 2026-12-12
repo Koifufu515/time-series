@@ -2,6 +2,9 @@
 import re
 import subprocess
 
+import pandas as pd
+
+from ar_arx_timing import timing_table
 from ar_arx_report import FORMULAS, ROOT, WORD_FONTS
 from task3_report import inline, quote
 from xmu_thesis_render import ASSETS
@@ -37,6 +40,7 @@ WIDTHS = {
     "4.2": (.9, .6, .65, 1.35, .85, .9, 1.1),
     "4.3": (.9, 1.1, .6, .9, .9, 1.2, 1.2),
     "5.1": (.8, 1.55, .55, .9, .9, 1.15, 1.15, .9),
+    "5.2": (1.15, 1.05, .55, 1.05, 1.05, .65, .85, .85),
 }
 
 
@@ -144,6 +148,11 @@ FRONT = '''
 def main():
     reports = ROOT / "reports"
     markdown = (reports / "final_report_en.md").read_text(encoding="utf-8")
+    data = ROOT / "data/processed"
+    timing = timing_table(pd.read_csv(data / "ar_arx_timing_metrics.csv"),
+                          pd.read_csv(data / "ar_arx_timing_cw.csv"))
+    if timing not in markdown:
+        raise ValueError("Table 5.2 does not match the timing CSV files")
     header, body = markdown.split("\n## 1. ", 1)
     cover, abstract = header.split("\n## Abstract\n", 1)
     title, course, members = cover.strip().split("\n\n")

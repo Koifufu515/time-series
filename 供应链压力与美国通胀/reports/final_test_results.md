@@ -90,3 +90,17 @@ OK
 ## 研究与课程待办
 
 观测月与历史实际发布日期并不等同。仍需重建首次发布版本和历史可用信息集后才可评价严格实时表现。小组须填封面、个人实际贡献与 AI 使用后的人工复核记录，并在汇报前提交课程材料。
+
+
+## GSCPI timing extension
+
+Run from the project directory.
+
+```sh
+python3 code/ar_arx_timing.py
+python3 code/final_timing_audit.py
+python3 -m unittest discover -s code -v
+python3 code/ar_arx_report_en.py
+```
+
+The suite passed 42 tests, including the original 38 and four timing tests covering sample masks and calendar offsets, paired rows and cutoffs, future-data invariance, and independent metric and inference calculations. The separate audit reconstructed 3,848 forecast records. The English PDF has 27 pages, with a single-page contents and the new Section 5.3 and Table 5.2. Original forecast artifacts and the Chinese report match the specified baseline.
