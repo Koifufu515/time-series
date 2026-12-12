@@ -24,7 +24,7 @@ The production and distribution of durable and nondurable goods depend on a wide
 
 However, the transmission of supply chain disruptions to retail prices is not necessarily immediate. Procurement contracts, inventory adjustments, and differences in firms' pricing frequencies can delay the pass-through from upstream costs to final goods prices.
 
-Although historical inflation already reflects the effects of past economic shocks, price movements alone may not fully reveal whether current supply chain conditions represent a temporary disturbance or a persistent source of cost pressure. This raises an important forecasting question: **Does information about global supply chain conditions improve forecasts of goods inflation beyond what can already be learned from inflation's own historical dynamics?**
+Although historical inflation already reflects the effects of past economic shocks, price movements alone may not fully reveal whether current supply chain conditions represent a temporary disturbance or a persistent source of cost pressure. This raises an important forecasting question: Does information about global supply chain conditions improve forecasts of goods inflation beyond what can already be learned from inflation's own historical dynamics?
 
 This paper addresses that question by examining U.S. Personal Consumption Expenditures (PCE) goods inflation.
 
@@ -98,7 +98,7 @@ The first observation of the GSCPI cannot be differenced because no preceding ob
 
 All original observations, including extreme values, are retained throughout the analysis.
 
-**Data availability and timing.** The two datasets are aligned by observation month rather than by their actual historical publication dates. In particular, $G_t$ represents the GSCPI observation assigned to month $t$, not necessarily information that was publicly available at the end of that month.
+Data availability and timing. The two datasets are aligned by observation month rather than by their actual historical publication dates. In particular, $G_t$ represents the GSCPI observation assigned to month $t$, not necessarily information that was publicly available at the end of that month.
 
 Historical first-release dates and real-time data vintages have not been fully reconstructed. Accordingly, the forecasting exercise should be interpreted as an observation-month-indexed pseudo-out-of-sample evaluation rather than a strict real-time forecasting experiment.
 
@@ -181,7 +181,7 @@ We employ a direct multi-step forecasting approach. Each horizon has its own reg
 
 This approach follows the distinction between direct and iterated multi-step forecasting discussed by Marcellino, Stock, and Watson (2006)<sup><a href="#ref-9">[9]</a></sup>.
 
-**Benchmark Model: Autoregressive Model (AR)**
+Benchmark Model: Autoregressive Model (AR)
 
 The benchmark model uses only the historical values of goods inflation:
 
@@ -191,7 +191,7 @@ $$
 
 Here, $p_h$ denotes the number of inflation terms included at horizon $h$. The summation begins at $i=0$, meaning that the inflation observation at the forecast origin is included.
 
-**Extended Model: Autoregressive Model with an Exogenous Variable (ARX)**
+Extended Model: Autoregressive Model with an Exogenous Variable (ARX)
 
 The extended model adds the GSCPI level observed at the forecast origin:
 
@@ -292,7 +292,7 @@ Let $e_t$ denote the forecast error, defined as the realized goods inflation rat
 
 We evaluate forecasting performance using three measures:
 
-**Root Mean Squared Error (RMSE)**
+Root Mean Squared Error (RMSE)
 
 $$
 RMSE= \sqrt{\frac{1}{N}\sum_t e_t^2} \tag{3.4}
@@ -300,7 +300,7 @@ $$
 
 RMSE penalizes large forecast errors more heavily because the errors are squared before averaging.
 
-**Mean Absolute Error (MAE)**
+Mean Absolute Error (MAE)
 
 $$
 MAE= \frac{1}{N}\sum_t |e_t|
@@ -308,7 +308,7 @@ $$
 
 MAE measures the average absolute forecast error and assigns equal weight to errors of the same absolute magnitude.
 
-**Mean Error (ME)**
+Mean Error (ME)
 
 $$
 ME= \frac{1}{N}\sum_t e_t
@@ -516,7 +516,7 @@ The findings are also robust to replacing the expanding window with a fixed-leng
 
 The main implication is that information about global supply chain conditions can complement the historical dynamics of goods inflation. Monitoring only past price movements may therefore leave out information about ongoing supply-side pressures that has not yet been fully reflected in consumer prices.
 
-Several limitations should be acknowledged. First, the analysis uses revised historical data aligned by observation month. Historical first-release dates and real-time data vintages have not been fully reconstructed. A strict real-time forecasting exercise would require rebuilding the information set available at each historical forecast origin and could produce different results, particularly at the one-month horizon. Second, the findings depend on the evaluation period, variable definition, and forecasting loss function. The relatively small six-month MAE improvement under the main specification, together with its slight deterioration under the rolling-window specification, indicates that forecasting performance should not be summarized using a single metric. Finally, this paper evaluates incremental predictive information rather than identifying causal effects. Supply chain pressure, inventory adjustments, demand conditions, and other macroeconomic developments may influence goods prices simultaneously. The forecasting results cannot isolate the causal contribution of these mechanisms. Within these limitations, the evidence supports the conclusion that **the level of global supply chain pressure provides statistically significant incremental predictive information for U.S. goods inflation beyond its own historical dynamics in the forecasting framework considered here.**
+Several limitations should be acknowledged. First, the analysis uses revised historical data aligned by observation month. Historical first-release dates and real-time data vintages have not been fully reconstructed. A strict real-time forecasting exercise would require rebuilding the information set available at each historical forecast origin and could produce different results, particularly at the one-month horizon. Second, the findings depend on the evaluation period, variable definition, and forecasting loss function. The relatively small six-month MAE improvement under the main specification, together with its slight deterioration under the rolling-window specification, indicates that forecasting performance should not be summarized using a single metric. Finally, this paper evaluates incremental predictive information rather than identifying causal effects. Supply chain pressure, inventory adjustments, demand conditions, and other macroeconomic developments may influence goods prices simultaneously. The forecasting results cannot isolate the causal contribution of these mechanisms. Within these limitations, the evidence supports the conclusion that the level of global supply chain pressure provides statistically significant incremental predictive information for U.S. goods inflation beyond its own historical dynamics in the forecasting framework considered here.
 
 ## References
 
@@ -548,11 +548,11 @@ Several limitations should be acknowledged. First, the analysis uses revised his
 
 | Group Member | Student ID | Main Responsibilities |
 | --- | --- | --- |
-| Zhang Wantai | [To be completed] | Selected the research topic, located relevant literature and data, and collaborated with Jiang Ying on the empirical analysis. |
-| Jiang Ying | [To be completed] | Wrote the course report, ran the empirical analysis, and produced the corresponding figures. |
-| Lai Yidi | [To be completed] | Delivered the oral presentation. |
-| Fu Yuanqiu | [To be completed] | Co-created the presentation slides. |
-| Yang Xinying | [To be completed] | Co-created the presentation slides. |
+| Zhang Wantai | Withheld | Selected the research topic and located relevant literature and data. |
+| Jiang Ying | Withheld | Wrote the course report, ran the empirical analysis, and produced the corresponding figures. |
+| Lai Yidi | Withheld | Delivered the oral presentation. |
+| Fu Yuanqiu | Withheld | Co-created the presentation slides. |
+| Yang Xinying | Withheld | Co-created the presentation slides. |
 
 ### Appendix A.2. Use of AI-Assisted Tools
 
